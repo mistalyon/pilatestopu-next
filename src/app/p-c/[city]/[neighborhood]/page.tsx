@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Metadata } from 'next'
 import { MapPin, Phone, Clock, Star, ChevronRight, Building2, Navigation, ArrowLeft } from 'lucide-react'
 import EmptyStudioForm from '@/components/EmptyStudioForm'
+import { sayisiz } from '@/lib/utils'
 
 const SITE_URL = "https://www.pilatestopu.com";
 
@@ -52,8 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { neighborhood, city, places } = data
   const placeCount = places.length
-  const title = neighborhood.meta_title || `${neighborhood.name} Pilates Salonları ve Reformer Pilates Stüdyoları (2026)`
-  const description = neighborhood.meta_description || `${neighborhood.name}, ${city.name} bölgesindeki ${placeCount > 0 ? placeCount + " " : ""}pilates salonu ve reformer pilates stüdyosunu keşfedin. Mat pilates, aletli pilates, klinik pilates fiyatları ve ücretsiz deneme dersi fırsatları.`
+  const title = sayisiz(neighborhood.meta_title) || `${neighborhood.name} Pilates Salonları ve Reformer Pilates Stüdyoları (2026)`
+  const description = sayisiz(neighborhood.meta_description) || `${neighborhood.name}, ${city.name} bölgesindeki ${placeCount > 0 ? placeCount + " " : ""}pilates salonu ve reformer pilates stüdyosunu keşfedin. Mat pilates, aletli pilates, klinik pilates fiyatları ve ücretsiz deneme dersi fırsatları.`
   const pageUrl = `${SITE_URL}/p-c/${params.city}/${params.neighborhood}`
 
   const keywords = [
@@ -388,7 +389,7 @@ export default async function NeighborhoodPage({ params }: Props) {
       <section className="py-12 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4">
           {neighborhood.content ? (
-            <div className="prose prose-purple prose-lg max-w-none text-gray-700" dangerouslySetInnerHTML={{ __html: neighborhood.content }} />
+            <div className="prose prose-purple prose-lg max-w-none text-gray-700" dangerouslySetInnerHTML={{ __html: sayisiz(neighborhood.content) }} />
           ) : (
             <>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">

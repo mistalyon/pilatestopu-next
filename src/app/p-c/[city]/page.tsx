@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
 import { MapPin, ChevronRight, Building2, Phone, Navigation } from "lucide-react";
 import EmptyStudioForm from "@/components/EmptyStudioForm";
+import { sayisiz } from "@/lib/utils";
 
 export const revalidate = 3600;
 
@@ -55,7 +56,7 @@ const cityRegionMap: Record<string, string> = {
 async function getCity(slug: string): Promise<CityData | null> {
     const { data, error } = await supabase.from("cities").select("*").eq("slug", slug).single();
     if (error || !data) return null;
-    return data;
+    return { ...data, meta_title: sayisiz(data.meta_title), meta_description: sayisiz(data.meta_description), description: sayisiz(data.description), content: sayisiz(data.content) };
 }
 
 async function getPlacesInCity(cityId: string) {
