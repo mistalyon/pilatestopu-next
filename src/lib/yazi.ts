@@ -128,12 +128,12 @@ export function metniHtmlYap(ham: string, yazilar: string[]): string {
     let s = satirlar[i]; if (!s) continue;
     const basta = ilk; ilk = false;
     const h = s.match(/^(#{1,4})\s+(.*)$/);
-    const duzBaslik = !h && s.length < 95 && !/[.:;,!]$/.test(s) && !/^[-*•\d|]/.test(s) && !s.startsWith("**") && !satirlar[i - 1] && !satirlar[i + 1] && !/^[^:]{2,40}:\s/.test(s);
+    const duzBaslik = !h && s.length < 95 && !/[.:;,!]$/.test(s) && !/^[-*•\d|]/.test(s) && !s.startsWith("**") && !satirlar[i - 1] && !/^[^:]{2,40}:\s/.test(s);
     if (basta && (h?.[1] === "#" || duzBaslik || s.length < 110)) continue; // sayfanın H1'i zaten var
     if (h || duzBaslik) {
       kapat(); const b = (h ? h[2] : s).replace(/\*\*/g, "");
       icLink = /ic link/.test(sadelestir(b));
-      o.push(h && h[1].length > 2 ? `<h3>${ici(b)}</h3>` : `<h2>${icLink ? "İlgili yazılar" : ici(b)}</h2>`); continue;
+      o.push((h ? h[1].length > 2 : /[^?]$/.test(b) && b.split(" ").length < 5 && !/sonu[cç]|sorular|fiyat|rehber/i.test(b)) ? `<h3>${ici(b)}</h3>` : `<h2>${icLink ? "İlgili yazılar" : ici(b)}</h2>`); continue;
     }
     if (/^\|.*\|$/.test(s)) { kapat(); const t: string[] = []; while (i < satirlar.length && /^\|.*\|$/.test(satirlar[i])) { if (!/^[|\s:-]+$/.test(satirlar[i])) t.push(satirlar[i]); i++; } i--; o.push("<table>" + t.map((r, j) => "<tr>" + r.slice(1, -1).split("|").map((c) => (j ? `<td>${ici(c.trim())}</td>` : `<th>${ici(c.trim())}</th>`)).join("") + "</tr>").join("") + "</table>"); continue; }
     // Kaynağı olmayan indirim vaatleri yayınlanmaz.
