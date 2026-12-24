@@ -8,7 +8,7 @@ export type Art =
   | "ball" | "mini" | "peanut" | "spiky" | "bosu" | "pump" | "mat" | "band"
   | "ring" | "roller" | "reformer" | "cadillac" | "chair" | "set" | "sock";
 
-export type Fiyat = { urun: string; tl: number; kaynak: "cimri" | "teknosa" | "koctas" | "akakce" | "idefix" | "n11" | "trendyol" };
+export type Fiyat = { urun: string; min: number; max?: number };
 
 export type Urun = {
   grup: "top" | "urun";
@@ -27,10 +27,6 @@ export type Urun = {
   sss: [string, string][];
   ilgili: string[];
   yazi?: [string, string][];
-};
-
-export const KAYNAK: Record<Fiyat["kaynak"], string> = {
-  cimri: "Cimri", teknosa: "Teknosa", koctas: "Koçtaş", akakce: "Akakçe", idefix: "idefix", n11: "n11", trendyol: "Trendyol",
 };
 
 export { BOYLAR, capBul } from "./boy";
@@ -53,11 +49,9 @@ export const URUNLER: Urun[] = [
       ["Pompa ve tıpa", "Bazı modellerde pompa ayrı satılır. Fiyatları karşılaştırırken pompa ve yedek tıpanın dahil olup olmadığına bak."],
     ],
     fiyat: [
-      { urun: "USR GB553 55 cm", tl: 488.9, kaynak: "cimri" },
-      { urun: "USR GB552 55 cm", tl: 521.9, kaynak: "cimri" },
-      { urun: "Avessa 55 cm, pompalı", tl: 527.06, kaynak: "cimri" },
-      { urun: "USR 553B 55 cm + pompa", tl: 589.9, kaynak: "cimri" },
-      { urun: "Bloom LB7051 55 cm", tl: 757.29, kaynak: "cimri" },
+      { urun: "Pompasız", min: 489, max: 522 },
+      { urun: "Pompası içinde", min: 527, max: 590 },
+      { urun: "Kalın gövdeli, üst sınıf", min: 757 },
     ],
     sss: [
       ["55 cm pilates topu kaç boy için?", "165 cm ve altındaki boylar için uygundur."],
@@ -71,29 +65,27 @@ export const URUNLER: Urun[] = [
     slug: "65-cm", ad: "65 cm pilates topu", art: "ball", cap: 65,
     h1: "65 cm pilates topu",
     title: "65 cm Pilates Topu: Fiyatları, Kaç Boya Uygun, Nasıl Seçilir",
-    desc: "65 cm pilates topu 166-179 cm boy aralığı içindir. Delta, USR, Voit ve Busso modellerinden güncel fiyat örnekleri ve seçim ölçütleri.",
+    desc: "65 cm pilates topu 166-179 cm boy aralığı içindir. Pompalı ve pompasız modellerin güncel fiyat aralıkları ve seçim ölçütleri.",
     cevap: "65 cm pilates topu, 166-179 cm boy aralığı için uygun ölçüdür ve evde ortak kullanım için en esnek seçenektir. Aralık 2026'da gördüğümüz modellerin fiyatı 348 TL ile 800 TL arasındaydı.",
     ozet: [["Uygun boy", "166-179 cm"], ["Kullanım", "Tüm vücut egzersizi, oturma, esneme"], ["Komşu ölçüler", "55 cm ve 75 cm"]],
     secim: [
       ["Aynı evde farklı boylar", "Evde biri 160, diğeri 175 cm ise tek top için 65 cm en mantıklı ortadır. Kısa olan kişi için topu biraz daha az şişirmek yeterlidir."],
-      ["Fiyat farkı nereden geliyor?", "Marka, malzeme kalınlığı ve pompanın dahil olup olmaması fiyatı belirler. Aynı ölçüde iki katı aşan farklar normaldir; önce taşıma kapasitesi ve anti-burst bilgisini karşılaştır."],
+      ["Fiyat farkı nereden geliyor?", "Malzeme kalınlığı ve pompanın dahil olup olmaması fiyatı belirler. Aynı ölçüde iki katı aşan farklar normaldir; önce taşıma kapasitesi ve anti-burst bilgisini karşılaştır."],
       ["Taşıma kapasitesi", "Üreticiler genelde iki değer verir: durağan yük ve hareketli kullanım. Senin için önemli olan hareketli kullanım değeridir ve kutuda yazmalıdır."],
     ],
     fiyat: [
-      { urun: "Delta Dura-Strong Deluxe 65 cm", tl: 348, kaynak: "cimri" },
-      { urun: "USR GB652 65 cm", tl: 542.9, kaynak: "cimri" },
-      { urun: "Busso 65 cm", tl: 584.91, kaynak: "cimri" },
-      { urun: "USR 652B 65 cm + pompa", tl: 639.9, kaynak: "cimri" },
-      { urun: "Rebuwo 65 cm", tl: 756, kaynak: "cimri" },
-      { urun: "Voit Gymball 65 cm, pompalı", tl: 799.9, kaynak: "cimri" },
+      { urun: "Pompasız, ekonomik", min: 348 },
+      { urun: "Pompasız, orta sınıf", min: 543, max: 585 },
+      { urun: "Pompası içinde", min: 640, max: 800 },
+      { urun: "Kalın gövdeli, üst sınıf", min: 756 },
     ],
     sss: [
       ["65 cm pilates topu kaç boya uygun?", "166-179 cm boy aralığına uygundur."],
-      ["65 cm pilates topu ne kadar?", "24 Aralık 2026'da baktığımız modellerde fiyatlar 348 TL ile 799,90 TL arasındaydı. Kampanyalara göre değişir."],
+      ["65 cm pilates topu ne kadar?", "24 Aralık 2026'da baktığımız modellerde fiyatlar 348 TL ile 800 TL arasındaydı. Kampanyalara göre değişir."],
       ["65 cm top tam şişince kaç cm olmalı?", "Yerden en üst noktasına kadar 65 cm olmalı. Duvara 65 cm yüksekliğe bant yapıştırıp topu yanına koyarak kolayca ölçebilirsin."],
     ],
     ilgili: ["55-cm", "75-cm", "dikenli", "pompa-ve-tipa"],
-    yazi: [["pilates-topu-fiyatlari-ve-en-iyi-markalar", "Pilates topu markaları"], ["pilates-topu-hareketleri-rehberi", "Pilates topu hareketleri"]],
+    yazi: [["pilates-topu-hareketleri-rehberi", "Pilates topu hareketleri"], ["pilates-topu-nedir-ne-ise-yarar", "Pilates topu ne işe yarar?"]],
   }),
   T({
     slug: "75-cm", ad: "75 cm pilates topu", art: "ball", cap: 75,
@@ -108,10 +100,8 @@ export const URUNLER: Urun[] = [
       ["Saklama yeri", "Şişik halde ciddi yer kaplar. Duvar askısı veya filesi düşün, ya da kullanmadığın dönemde havasını indir."],
     ],
     fiyat: [
-      { urun: "Delta DS 9969 75 cm", tl: 440, kaynak: "cimri" },
-      { urun: "USR GB753 75 cm", tl: 630.9, kaynak: "cimri" },
-      { urun: "Avessa 75 cm, pompalı", tl: 670, kaynak: "teknosa" },
-      { urun: "USR 753B 75 cm + pompa", tl: 729.9, kaynak: "cimri" },
+      { urun: "Pompasız", min: 440, max: 631 },
+      { urun: "Pompası içinde", min: 670, max: 730 },
     ],
     sss: [
       ["Büyük pilates topu kaç cm?", "Türkiye'de büyük boy denince genelde 75 cm kastedilir. En büyük yaygın ölçü 85 cm'dir."],
@@ -143,7 +133,7 @@ export const URUNLER: Urun[] = [
     slug: "kucuk", ad: "Küçük pilates topu", art: "mini", cap: 25,
     h1: "Küçük pilates topu (20-25 cm mini top)",
     title: "Küçük Pilates Topu: 20-25 cm Mini Top Fiyatları ve Kullanımı",
-    desc: "20 cm ve 25 cm mini pilates topu ne işe yarar, hangisini almalı? Delta, USR ve Busso mini toplarda güncel fiyat örnekleri.",
+    desc: "20 cm ve 25 cm mini pilates topu ne işe yarar, hangisini almalı? Mini toplarda güncel fiyat aralıkları.",
     cevap: "Küçük pilates topu 20-25 cm çapındadır; üzerine oturulmaz, bacak arasında, bel boşluğunda veya sırt altında destek ve direnç için kullanılır. İç bacak ve karın çalışması için alınan toptur, boya göre seçilmez.",
     ozet: [["Çap", "20-25 cm"], ["Kullanım", "İç bacak, karın, bel desteği"], ["Boya göre seçim", "Gerekmez"]],
     secim: [
@@ -152,12 +142,9 @@ export const URUNLER: Urun[] = [
       ["Şişirme şekli", "Çoğu mini top pipetle ağızdan şişirilir. Pompa almana gerek olmayabilir; kutu içeriğine bak."],
     ],
     fiyat: [
-      { urun: "Delta Dura-Strong 20 cm mini", tl: 123, kaynak: "cimri" },
-      { urun: "Delta Dura-Strong Deluxe 25 cm", tl: 129, kaynak: "cimri" },
-      { urun: "USR GB202 20 cm mini", tl: 131.9, kaynak: "cimri" },
-      { urun: "Busso GYM-20 20 cm", tl: 139, kaynak: "cimri" },
-      { urun: "Tryon 20 cm", tl: 177.75, kaynak: "cimri" },
-      { urun: "Dynamic 20 cm", tl: 349, kaynak: "teknosa" },
+      { urun: "20 cm mini top", min: 123, max: 178 },
+      { urun: "25 cm mini top", min: 129 },
+      { urun: "20 cm, üst sınıf", min: 349 },
     ],
     sss: [
       ["Küçük pilates topu kaç cm olmalı?", "20-25 cm arası olmalı. Çok yönlü kullanım için 25 cm iyi bir başlangıçtır."],
@@ -179,7 +166,9 @@ export const URUNLER: Urun[] = [
       ["Kimler için gereksiz?", "Amacın denge ve karın kaslarını zorlamaksa yuvarlak top daha etkilidir; fıstık top işi kolaylaştırır."],
       ["Ölçü nasıl okunur?", "İlk sayı yükseklik, ikinci sayı uzunluktur. Oturacaksan yüksekliğe bak: 45 cm, kısa boylular için uygun bir oturma yüksekliğidir."],
     ],
-    fiyat: [{ urun: "Clifton fıstık 90 × 45 cm, pompalı", tl: 454, kaynak: "trendyol" }],
+    fiyat: [
+      { urun: "45 × 90 cm, pompası içinde", min: 454 },
+    ],
     sss: [
       ["Fıstık pilates topu ne işe yarar?", "Denge kaybını azaltarak oturma, uzanma ve esneme hareketlerini daha kontrollü yapmanı sağlar."],
       ["Fıstık top mu, yuvarlak top mu?", "Denge konusunda çekiniyorsan fıstık, tüm vücut egzersizi istiyorsan yuvarlak top al."],
@@ -199,8 +188,7 @@ export const URUNLER: Urun[] = [
       ["Temizlik", "Çıkıntı araları ter tutar. Her kullanımdan sonra nemli bezle sil ve kurumadan kaldırma."],
     ],
     fiyat: [
-      { urun: "Clifton tırtıklı pilates topu", tl: 524.21, kaynak: "idefix" },
-      { urun: "Leyaton dikenli 65 cm", tl: 524.21, kaynak: "akakce" },
+      { urun: "65 cm dikenli top", min: 524 },
     ],
     sss: [
       ["Dikenli pilates topu ne işe yarar?", "Normal topla yapılan hareketleri yaparsın; ek olarak yüzey masaj hissi verir ve kaymayı azaltır."],
@@ -219,15 +207,13 @@ export const URUNLER: Urun[] = [
     secim: [
       ["46 cm mi, 60 cm mi?", "Üzerinde iki ayakla duracaksan 58-63 cm'yi seç. 46 cm küçük evlerde işe yarar ama ayak aralığı daralır."],
       ["Direnç lastikleri", "Bazı modellerde yanlarda lastik bulunur ve kol çalışması eklenir. Lastik bağlantısının metal veya kalın plastik olmasına bak."],
-      ["Orijinal BOSU ile benzerleri", "BOSU aslında bir markadır; orijinal ürünler benzerlerinden çok daha pahalıdır. Ev kullanımı için kaymaz tabanlı, kapasitesi yazan bir benzer model yeterli olabilir."],
+      ["Fiyat neden bu kadar değişiyor?", "Stüdyo tipi modeller günde onlarca kişiye göre yapılır ve ev modellerinden birkaç kat pahalıdır. Ev kullanımı için kaymaz tabanlı, taşıma kapasitesi yazan orta sınıf bir model yeterlidir."],
     ],
     fiyat: [
-      { urun: "Slipt yarım denge topu, lastikli", tl: 1529.1, kaynak: "idefix" },
-      { urun: "Yarım denge topu 60 cm", tl: 1646.5, kaynak: "akakce" },
-      { urun: "Gymo Pro Series 46 cm", tl: 2023.08, kaynak: "idefix" },
-      { urun: "Avessa BOSU-300", tl: 2600, kaynak: "teknosa" },
-      { urun: "Povit 62 cm", tl: 3233.02, kaynak: "idefix" },
-      { urun: "BOSU Balance Trainer (orijinal) 50 cm", tl: 9900, kaynak: "akakce" },
+      { urun: "45-48 cm", min: 1529, max: 2023 },
+      { urun: "58-60 cm", min: 1647, max: 2600 },
+      { urun: "62 cm", min: 3233 },
+      { urun: "Stüdyo tipi", min: 9900 },
     ],
     sss: [
       ["Bosu topu nedir?", "Bir tarafı düz, diğer tarafı şişme yarım küre olan denge aletidir."],
@@ -271,10 +257,10 @@ export const URUNLER: Urun[] = [
       ["Doğru şişirme", "Topu önce çapının yüzde 80'ine kadar şişir, bir gün beklet, sonra tam ölçüsüne getir. Malzeme esner ve gerçek ölçüsüne oturur."],
     ],
     fiyat: [
-      { urun: "Leyaton pilates topu tıpası, 1 adet", tl: 87.22, kaynak: "akakce" },
-      { urun: "Leyaton pilates topu tıpası, 5 adet", tl: 88.88, kaynak: "akakce" },
-      { urun: "Delta PMP 897 büyük el pompası", tl: 109, kaynak: "cimri" },
-      { urun: "Avessa MB34035 çift yönlü pompa", tl: 260, kaynak: "teknosa" },
+      { urun: "Tek tıpa", min: 87 },
+      { urun: "Beşli tıpa paketi", min: 89 },
+      { urun: "El pompası", min: 109 },
+      { urun: "Çift yönlü pompa", min: 260 },
     ],
     sss: [
       ["Pilates topu tıpası nerede satılır?", "Spor mağazalarında ve internetteki pazaryerlerinde \"pilates topu tıpası\" adıyla satılır."],
@@ -300,10 +286,10 @@ export const URUNLER: Urun[] = [
       ["Katlanır modeller", "Yerden kazandırır ama menteşe ve kilit ek aşınma noktasıdır. Açıkken sallanmadığını görerek al."],
     ],
     fiyat: [
-      { urun: "Voit ahşap reformer", tl: 49900, kaynak: "cimri" },
-      { urun: "Reforcat Tower Reformer Plus", tl: 49900, kaynak: "idefix" },
-      { urun: "Port Pilates reformer", tl: 71900, kaynak: "cimri" },
-      { urun: "Voit alüminyum reformer", tl: 74900, kaynak: "teknosa" },
+      { urun: "Ahşap gövde, ev tipi", min: 49900 },
+      { urun: "Kule eklemeli model", min: 49900 },
+      { urun: "Orta sınıf", min: 71900 },
+      { urun: "Alüminyum gövde", min: 74900 },
     ],
     sss: [
       ["Reformer pilates aleti ne kadar?", "2026'da baktığımız yeni modeller 49.900 TL ile 74.900 TL arasındaydı. Stüdyo sınıfı ithal modeller bunun çok üstüne çıkabilir."],
@@ -325,7 +311,7 @@ export const URUNLER: Urun[] = [
       ["Yaylar", "Paslanma, açılmış halka ve eşit olmayan uzama arıyorsun. Yayların ne zaman değiştiğini sor; bilinmiyorsa yeni yay setinin fiyatını pazarlığa kat."],
       ["Ray ve taşıyıcı", "Taşıyıcıyı baştan sona yavaşça sür. Takılma, ses veya yana kayma varsa tekerlek ve ray değişimi gerekebilir."],
       ["Halat, makara, kancalar", "Halatta tüylenme, makarada çatlak, kancada gevşeklik varsa kullanmadan değiştir."],
-      ["Belge ve marka", "Faturayı, modeli ve seri numarasını iste. Üretici hâlâ parça veriyorsa alet daha uzun ömürlü olur."],
+      ["Belge ve üretici", "Faturayı, modeli ve seri numarasını iste. Üretici hâlâ parça veriyorsa alet daha uzun ömürlü olur."],
       ["Nakliye", "Alet söküldükten sonra tekrar kurulup denenmeli. Söküm, taşıma ve kurulumu kimin ödeyeceğini baştan yaz."],
     ],
     fiyatNot: "İkinci el fiyatı yaşa, markaya ve yay durumuna göre çok değiştiği için ortalama vermiyoruz. Karşılaştırma için yeni alet örnekleri 49.900 TL'den başlıyor.",
@@ -351,7 +337,7 @@ export const URUNLER: Urun[] = [
     ],
     fiyatNot: "Bu grupta fiyat aksesuar ve yay sayısına göre çok değişiyor ve birçok üretici teklifle satıyor. Formla talep bırakırsan ölçüne uygun teklif toplamana yardımcı oluruz.",
     sss: [
-      ["Cadillac pilates aleti ölçüleri nedir?", "Örnek bir combo modelde kasa 69 × 249 × 40 cm, kule 79 × 190 cm'dir. Markaya göre değişir."],
+      ["Cadillac pilates aleti ölçüleri nedir?", "Örnek bir combo modelde kasa 69 × 249 × 40 cm, kule 79 × 190 cm'dir. Üreticiye göre değişir."],
       ["Combo cadillac reformer mantıklı mı?", "Tek alanda iki aleti sırayla kullanacaksan evet. İki öğrenci aynı anda çalışacaksa ayrı aletler gerekir."],
     ],
     ilgili: ["reformer-pilates-aleti", "ikinci-el-reformer", "pilates-sandalyesi"],
@@ -389,11 +375,8 @@ export const URUNLER: Urun[] = [
       ["Uzunluk", "Boyun 180 cm'nin üzerindeyse 180 cm'lik matta başın dışarıda kalır; daha uzun model ara."],
     ],
     fiyat: [
-      { urun: "Pilates matı 10 mm, 60 × 180 cm", tl: 445.6, kaynak: "koctas" },
-      { urun: "Walke Premium 10 mm, askılı", tl: 519.2, kaynak: "n11" },
-      { urun: "Delta 10 mm, askılı", tl: 616.76, kaynak: "n11" },
-      { urun: "Delta 15 mm", tl: 747.56, kaynak: "n11" },
-      { urun: "Dynamic 15 mm Deluxe", tl: 930.6, kaynak: "cimri" },
+      { urun: "10 mm, 60 × 180 cm", min: 446, max: 617 },
+      { urun: "15 mm", min: 748, max: 931 },
     ],
     sss: [
       ["Pilates matı kaç mm olmalı?", "Çoğu kişi için 10 mm. Bel ve diz hassasiyetinde 15 mm."],
@@ -417,11 +400,8 @@ export const URUNLER: Urun[] = [
       ["Ne zaman değişir?", "Üzerinde küçük yırtık, beyazlaşma veya yapışma gördüğünde kullanmayı bırak; kopan bant göze gelebilir."],
     ],
     fiyat: [
-      { urun: "Voit pilates bandı", tl: 150, kaynak: "n11" },
-      { urun: "Proforce pilates lastiği, sert", tl: 229, kaynak: "koctas" },
-      { urun: "Leyaton 150 × 15 cm, sert", tl: 249, kaynak: "koctas" },
-      { urun: "USR PBS31 üçlü set", tl: 510.9, kaynak: "cimri" },
-      { urun: "Avessa CE-500 üçlü set", tl: 520, kaynak: "teknosa" },
+      { urun: "Tek bant", min: 150, max: 249 },
+      { urun: "Üçlü set", min: 511, max: 520 },
     ],
     sss: [
       ["Pilates bandı ile pilates lastiği aynı mı?", "Evet, ikisi aynı ürünün adıdır."],
@@ -444,16 +424,14 @@ export const URUNLER: Urun[] = [
       ["Gövde", "Çok yumuşak plastik zamanla şeklini kaybeder. Fiberglas veya çelik çekirdekli gövde daha uzun dayanır."],
     ],
     fiyat: [
-      { urun: "Cosfer süngerli çember", tl: 202.73, kaynak: "idefix" },
-      { urun: "Delta Dura-Strong 35 cm", tl: 278, kaynak: "cimri" },
-      { urun: "Altis PR-10", tl: 502.07, kaynak: "koctas" },
-      { urun: "Avessa BPC-200", tl: 600, kaynak: "teknosa" },
-      { urun: "Merrithew 14 inç", tl: 6221.1, kaynak: "cimri" },
+      { urun: "35 cm, ev tipi", min: 203, max: 502 },
+      { urun: "Pedli, kalın gövde", min: 600 },
+      { urun: "Profesyonel", min: 6221 },
     ],
     sss: [
       ["Pilates çemberi ne işe yarar?", "Sıkma ve açma direnciyle iç bacak, kalça, göğüs ve kol kaslarını çalıştırır."],
       ["Pilates halkası ile pilates çemberi aynı mı?", "Evet, aynı ürünün iki adıdır."],
-      ["Hangi marka alınmalı?", "Ev kullanımı için iki tarafı pedli, gövdesi sağlam bir yerli satış markası yeterlidir. Stüdyoda günde birkaç ders kullanılacaksa profesyonel marka düşün."],
+      ["Hangisini almalıyım?", "Ev kullanımı için iki tarafı pedli, 35 cm çapında ev tipi bir çember yeterlidir. Stüdyoda günde birkaç ders kullanılacaksa profesyonel sınıfı düşün."],
     ],
     ilgili: ["pilates-bandi", "kucuk", "pilates-seti"],
     yazi: [["pilates-cemberi-magic-circle-rehberi", "Pilates çemberi rehberi"]],
@@ -471,11 +449,10 @@ export const URUNLER: Urun[] = [
       ["Bel bölgesi", "Ruloyu doğrudan bel omurlarının üzerinde yuvarlama. Bel fıtığın veya ağrın varsa önce fizyoterapiste danış."],
     ],
     fiyat: [
-      { urun: "Actifoam 30 cm tırtıklı, orta sert", tl: 378, kaynak: "akakce" },
-      { urun: "Actifoam 45 cm tırtıklı, orta sert", tl: 468, kaynak: "akakce" },
-      { urun: "Avessa MB-31000 33 cm", tl: 700, kaynak: "teknosa" },
-      { urun: "Avessa BFR uzun 90 × 15 cm", tl: 1350, kaynak: "teknosa" },
-      { urun: "TriggerPoint The Grid 1.0 33 cm", tl: 3541.89, kaynak: "akakce" },
+      { urun: "30-33 cm", min: 378, max: 700 },
+      { urun: "45 cm, tırtıklı", min: 468 },
+      { urun: "90 cm uzun", min: 1350, max: 1500 },
+      { urun: "Profesyonel, 33 cm", min: 3542 },
     ],
     sss: [
       ["Foam roller kaç cm olmalı?", "Pilates ve omurga çalışması için 90 cm, bacak masajı için 30-45 cm."],
@@ -494,13 +471,12 @@ export const URUNLER: Urun[] = [
     secim: [
       ["Hazır set ne zaman mantıklı?", "İçindeki topun çapı boyuna uyuyorsa ve set, parçaların toplamından ucuzsa. Önce top ölçüsüne bak, çünkü en sık yapılan hata orada."],
       ["Setin içini say", "Bazı ürünlerde parça sayısı tıpa ve pompa ile şişirilir. Gerçekte kaç egzersiz aleti olduğuna bak."],
-      ["Market setleri", "Zincir marketlerde dönemsel pilates ürünleri çıkar. Taşıma kapasitesi ve anti-burst bilgisi yazmayan topu alma."],
+      ["Market setleri", "Marketlerde dönemsel pilates ürünleri çıkar. Taşıma kapasitesi ve anti-burst bilgisi yazmayan topu alma."],
     ],
     fiyat: [
-      { urun: "Cosfer çember + 3 bant + dambıl", tl: 773.1, kaynak: "idefix" },
-      { urun: "USR 20 + 55 cm top, pompa, 2 lastik", tl: 999.9, kaynak: "cimri" },
-      { urun: "USR 25 + 65 cm top, pompa, 3 lastik", tl: 1204.9, kaynak: "cimri" },
-      { urun: "Actifoam tam set, 75 cm toplu", tl: 1533.67, kaynak: "akakce" },
+      { urun: "Çember, üç bant, dambıl", min: 773 },
+      { urun: "Büyük top, mini top, pompa, lastikler", min: 1000, max: 1205 },
+      { urun: "Mat ve 75 cm top içeren tam set", min: 1534 },
     ],
     sss: [
       ["Pilates malzemeleri nelerdir?", "Mat, büyük pilates topu, mini top, pilates bandı, pilates çemberi, foam roller ve bosu ev kullanımının temel malzemeleridir. Reformer, cadillac ve sandalye büyük aletlerdir."],
@@ -535,6 +511,9 @@ export const URUNLER: Urun[] = [
 export const yol = (u: Urun) => (u.grup === "top" ? `/pilates-topu/${u.slug}` : `/urunler/${u.slug}`);
 export const bul = (grup: Urun["grup"], slug: string) => URUNLER.find((u) => u.grup === grup && u.slug === slug);
 export const bulSlug = (slug: string) => URUNLER.find((u) => u.slug === slug)!;
+export const enAz = (u: Urun) => (u.fiyat?.length ? Math.min(...u.fiyat.map((f) => f.min)) : null);
+export const enCok = (u: Urun) => (u.fiyat?.length ? Math.max(...u.fiyat.map((f) => f.max ?? f.min)) : null);
+export const aralik = (f: Fiyat) => (f.max ? `${tl(f.min)} - ${tl(f.max)}` : tl(f.min));
 export const tl = (n: number) =>
   n.toLocaleString("tr-TR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " TL";
 
@@ -550,3 +529,12 @@ export function yaziUrunu(slug: string): Urun | null {
   const e = k.find(([r]) => r.test(slug));
   return e ? bulSlug(e[1]) : null;
 }
+
+export const TOP_SSS: [string, string][] = [
+  ["Pilates topu kaç cm olmalı?", "Boyuna göre: 165 cm ve altı için 55 cm, 166-179 cm için 65 cm, 180-190 cm için 75 cm, daha uzun boylar için 85 cm."],
+  ["Pilates topu ne kadar?", "Aralık 2026'da gördüğümüz 65 cm toplar 348 TL ile 800 TL arasındaydı. 20-25 cm mini toplar 123 TL'den, bosu topları yaklaşık 1.500 TL'den başlıyordu."],
+  ["Pilates topu nerede satılır?", "Spor mağazalarında, internette ve dönemsel olarak marketlerde satılır. Nereden alırsan al, kutuda çap, taşıma kapasitesi ve anti-burst bilgisini ara."],
+  ["Pilates topu kaç kilo taşır?", "Modele göre değişir ve kutuda yazar. İki değer verilmişse hareketli kullanım değerini esas al; kapasite yazmayan topu alma."],
+  ["Pilates topu patlar mı?", "Anti-burst toplar delindiğinde birden patlamaz, havasını yavaş bırakır. Yine de sivri eşyalardan ve sıcak radyatörden uzak tut."],
+  ["En iyi pilates topu hangisi?", "Boyuna uyan, taşıma kapasitesi yazan, anti-burst yapıda olan ve pompası yanında gelen toptur. Bu dördü tamamsa gerisi renk ve bütçe tercihidir."],
+];

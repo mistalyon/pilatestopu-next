@@ -1,76 +1,26 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
+import Yol from "@/components/Yol";
+import { jsonld } from "@/components/urun/UrunSayfasi";
+import { meta } from "@/lib/meta";
+import { SITE } from "@/lib/urunler";
 
-const SITE_URL = "https://pilatestopu.com";
-
-export const metadata: Metadata = {
-  title: "Hakkımızda – Türkiye'nin Pilates Rehberi",
-  description:
-    "PilatesTopu, Türkiye genelinde 81 ilde pilates salonlarını, eğitmenlerini ve ekipmanlarını keşfetmenizi sağlayan ücretsiz rehber platformudur.",
-  alternates: { canonical: SITE_URL + "/hakkimizda" },
-  openGraph: {
-    title: "Hakkımızda – Türkiye'nin Pilates Rehberi",
-    description:
-      "PilatesTopu, Türkiye genelinde pilates salonlarını ve eğitmenlerini keşfetmenizi sağlayan ücretsiz rehber platformudur.",
-    url: SITE_URL + "/hakkimizda",
-    type: "website",
-    siteName: "PilatesTopu",
-  },
-};
-
-export default function HakkimizdaPage() {
-  const aboutLd = {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    name: "PilatesTopu Hakkında",
-    description: "Türkiye'nin en kapsamlı pilates rehberi.",
-    url: SITE_URL + "/hakkimizda",
-    isPartOf: { "@type": "WebSite", name: "PilatesTopu", url: SITE_URL },
-    mainEntity: {
-      "@type": "Organization",
-      name: "PilatesTopu",
-      url: SITE_URL,
-      foundingDate: "2022",
-      areaServed: { "@type": "Country", name: "Türkiye" },
-    },
-  };
-
+export const metadata: Metadata = meta("Hakkımızda: PilatesTopu Ne Yapar?", "PilatesTopu; ders arayanları stüdyolarla, ekipman alanları satanlarla buluşturan ve doğru ürünü seçmeyi kolaylaştıran pilates sitesidir.", "/hakkimizda");
+const B: [string, string[]][] = [
+  ["Ne yapıyoruz?", ["Pilatesle ilgili dört işi tek yerde topluyoruz: ders ve stüdyo bulmak, yeni ürün seçmek, ikinci el ekipman alıp satmak ve doğru bilgiye ulaşmak.", "Ders arayan biri şehrini ve ders türünü yazar, uygun stüdyoları onun yerine ararız. Stüdyo sahibi kendi sayfasını açar. Reformerini satan kişi aletinin bilgisini bırakır, alıcı olduğunda haber veririz."]],
+  ["Fiyatları nasıl yazıyoruz?", ["Ürün sayfalarındaki tutarlar tek bir mağazanın fiyatı değildir. 2026 içinde Türkiye'deki internet mağazalarında gördüğümüz örneklerin aralığıdır ve tarihini yazarız.", "Marka adı vermiyoruz. Bunun yerine hangi ölçüye, malzemeye ve özelliğe bakman gerektiğini anlatıyoruz; bu bilgi hangi mağazaya gidersen git işine yarar."]],
+  ["Stüdyo bilgileri nereden geliyor?", ["Stüdyo sayfaları işletmenin verdiği veya herkese açık bilgilerden oluşur. Yeni başvuruları telefonla doğrulamadan yayınlamayız.", "Bir şehirde kaydımız yoksa bunu açıkça yazarız. Olmayan stüdyo, puan veya yorum eklemeyiz."]],
+  ["Sağlık konularındaki sınırımız", ["Rehber yazıları genel bilgi verir. Teşhis koymaz, tedavi önermez. Bel fıtığı, ameliyat, gebelik veya kronik hastalık varsa önce doktoruna veya fizyoterapistine danışmalısın."]],
+  ["Nasıl gelir elde ediyoruz?", ["Ders arayanlardan ve stüdyo kaydından ücret almıyoruz. Toplu ürün siparişlerinde veya ekipman satışında bir hizmet bedeli olursa bunu işlem öncesinde söyleriz."]],
+  ["Hatamızı görürsen", ["Yanlış bir ölçü, eski bir telefon veya kapanmış bir stüdyo gördüysen canlı destekten yaz. Kontrol edip düzeltiriz."]],
+];
+export default function Page() {
   return (
-    <main className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutLd) }}
-      />
-      <section className="bg-white border-b border-cizgi py-16 text-murekkep text-center">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Hakkımızda</h1>
-          <p className="text-lg text-gri">
-            Türkiye&apos;nin en kapsamlı pilates platformu
-          </p>
-        </div>
-      </section>
-      <section className="container mx-auto px-4 py-16">
-        <div className="max-w-3xl mx-auto space-y-6 text-gray-600 leading-relaxed">
-          <h2 className="text-2xl font-bold text-gray-900">Biz Kimiz?</h2>
-          <p>
-            PilatesTopu, Türkiye genelinde pilates salonlarını, eğitmenlerini ve
-            derslerini keşfetmenizi sağlayan kapsamlı bir rehber platformudur.
-          </p>
-          <h2 className="text-2xl font-bold text-gray-900">Misyonumuz</h2>
-          <p>
-            Reformer pilates, mat pilates, klinik pilates ve daha fazlası hakkında
-            doğru ve güncel bilgiye ulaşmanızı sağlıyoruz.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 pt-6">
-            <Link href="/iletisim" className="bg-vurgu text-white px-8 py-3 rounded-full font-semibold hover:bg-vurgu-koyu transition text-center">
-              İletişime Geçin
-            </Link>
-            <Link href="/is-ortakligi" className="border-2 border-vurgu text-vurgu px-8 py-3 rounded-full font-semibold hover:bg-vurgu hover:text-white transition text-center">
-              İş Ortaklığı Başvurusu
-            </Link>
-          </div>
-        </div>
-      </section>
-    </main>
+    <div className="kap py-8 sm:py-12">
+      <Yol y={[["Hakkımızda", "/hakkimizda"]]} /><h1 className="baslik max-w-4xl text-4xl sm:text-6xl">Pilatese başlamayı ve devam etmeyi kolaylaştırıyoruz</h1>
+      <div className="mt-12 space-y-10">{B.map(([b, p]) => <section key={b} className="grid gap-3 border-t border-cizgi pt-8 lg:grid-cols-[320px_1fr]"><h2 className="baslik text-2xl">{b}</h2><div className="max-w-[68ch] space-y-4 text-[17px] leading-relaxed text-gri">{p.map((x) => <p key={x}>{x}</p>)}</div></section>)}</div>
+      <div className="mt-12 flex flex-wrap gap-3"><Link href="/p-c" className="btn">Şehrinde ders bul</Link><Link href="/studyonu-ekle" className="btn-acik">Stüdyonu ekle</Link><Link href="/iletisim" className="btn-acik">Bize yaz</Link></div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonld([{ "@context": "https://schema.org", "@type": "AboutPage", name: "PilatesTopu hakkında", url: SITE + "/hakkimizda", mainEntity: { "@type": "Organization", name: "PilatesTopu", url: SITE, areaServed: "TR" } }])} />
+    </div>
   );
 }

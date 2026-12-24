@@ -4,7 +4,7 @@ const L: Record<string, [string, string][]> = {
   "Pilates topu": [["Tüm pilates topları", "/pilates-topu"], ["55 cm", "/pilates-topu/55-cm"], ["65 cm", "/pilates-topu/65-cm"], ["75 cm", "/pilates-topu/75-cm"], ["Küçük top", "/pilates-topu/kucuk"], ["Bosu topu", "/pilates-topu/bosu"]],
   "Pilates ürünleri": [["Reformer pilates aleti", "/urunler/reformer-pilates-aleti"], ["İkinci el reformer", "/urunler/ikinci-el-reformer"], ["Pilates matı", "/urunler/pilates-mati"], ["Pilates bandı", "/urunler/pilates-bandi"], ["Pilates çemberi", "/urunler/pilates-cemberi"], ["Tüm ürünler", "/urunler"]],
   "Stüdyolar": [["İstanbul", "/p-c/istanbul"], ["Ankara", "/p-c/ankara"], ["İzmir", "/p-c/izmir"], ["Antalya", "/p-c/antalya"], ["Bursa", "/p-c/bursa"], ["Tüm şehirler", "/p-c"]],
-  "PilatesTopu": [["Rehber", "/blog"], ["Hakkımızda", "/hakkimizda"], ["Stüdyonu ekle", "/is-ortakligi"], ["İletişim", "/iletisim"], ["Yardım", "/yardim"], ["Gizlilik politikası", "/gizlilik-politikasi"], ["Kullanım koşulları", "/kullanim-kosullari"]],
+  "PilatesTopu": [["Rehber", "/blog"], ["Hakkımızda", "/hakkimizda"], ["Stüdyonu ekle", "/studyonu-ekle"], ["İletişim", "/iletisim"], ["Yardım", "/yardim"], ["Gizlilik politikası", "/gizlilik-politikasi"], ["Kullanım koşulları", "/kullanim-kosullari"]],
 };
 
 export default function Footer() {

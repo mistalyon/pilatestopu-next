@@ -44,7 +44,10 @@ const redirectMap: Record<string, string> = {
         '/samsun-pilates': '/p-c/samsun',
         // WP system pages -> redirect to appropriate pages
         '/faqs': '/yardim',
-        '/isletme-ekle': '/is-ortakligi',
+        '/is-ortakligi': '/studyonu-ekle',
+        '/blog/pilates-topu-fiyatlari-ve-en-iyi-markalar': '/pilates-topu',
+        '/blog/pilates-topu-satin-alma-rehberi': '/pilates-topu',
+        '/isletme-ekle': '/studyonu-ekle',
         '/shop': '/urunler',
         '/ikinci-el': '/urunler/ikinci-el-reformer',
         '/shop-2': '/urunler',
@@ -74,7 +77,7 @@ const redirectMap: Record<string, string> = {
         '/bookings': '/',
         '/baslangic': '/',
         '/contact': '/iletisim',
-        '/new-place': '/is-ortakligi',
+        '/new-place': '/studyonu-ekle',
         '/user_package': '/',
         '/maintainance': '/',
         '/maintain': '/',
@@ -196,6 +199,13 @@ const salonRedirects: Record<string, string> = {
         '/p/fatma-bastug-pilates': '/p-c/istanbul',
 };
 
+/** Sunucu kendi iç adresini (0.0.0.0:3000) görür; ziyaretçiye gerçek alan adı verilmeli. */
+function yonlendir(request: NextRequest, url: URL) {
+        const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || 'www.pilatestopu.com';
+        const yerel = /^(localhost|127\.)/.test(host);
+        return NextResponse.redirect(new URL(url.pathname + url.search, yerel ? `http://${host}` : 'https://www.pilatestopu.com'), 301);
+}
+
 export function middleware(request: NextRequest) {
         const pathname = request.nextUrl.pathname;
         const lowPath = pathname.toLowerCase();
@@ -204,37 +214,37 @@ export function middleware(request: NextRequest) {
     if (pathname.length > 1 && pathname.endsWith('/')) {
                 const url = request.nextUrl.clone();
                 url.pathname = pathname.slice(0, -1);
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     if (redirectMap[lowPath]) {
                 const url = request.nextUrl.clone();
                 url.pathname = redirectMap[lowPath];
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     if (cityRedirects[lowPath]) {
                 const url = request.nextUrl.clone();
                 url.pathname = cityRedirects[lowPath];
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     if (neighborhoodRedirects[lowPath]) {
                 const url = request.nextUrl.clone();
                 url.pathname = neighborhoodRedirects[lowPath];
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     if (sehirRedirects[lowPath]) {
                 const url = request.nextUrl.clone();
                 url.pathname = sehirRedirects[lowPath];
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     if (salonRedirects[lowPath]) {
                 const url = request.nextUrl.clone();
                 url.pathname = salonRedirects[lowPath];
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     // Legacy /p-n/{slug}-pilates -> use neighborhoodRedirects mapping by stripping prefix
@@ -244,7 +254,7 @@ export function middleware(request: NextRequest) {
                     if (neighborhoodRedirects[key]) {
                                     const url = request.nextUrl.clone();
                                     url.pathname = neighborhoodRedirects[key];
-                                    return NextResponse.redirect(url, 301);
+                                    return yonlendir(request, url);
                     }
         }
 
@@ -255,7 +265,7 @@ export function middleware(request: NextRequest) {
                     if (neighborhoodRedirects[key]) {
                                     const url = request.nextUrl.clone();
                                     url.pathname = neighborhoodRedirects[key];
-                                    return NextResponse.redirect(url, 301);
+                                    return yonlendir(request, url);
                     }
         }
 
@@ -264,7 +274,7 @@ export function middleware(request: NextRequest) {
         if (hPilatesCityMatch) {
                     const url = request.nextUrl.clone();
                     url.pathname = '/p-c/' + hPilatesCityMatch[1];
-                    return NextResponse.redirect(url, 301);
+                    return yonlendir(request, url);
         }
 
     // Legacy /h/pilates/s/{city}/{nbhd} -> /p-c/{city}/{nbhd}
@@ -272,7 +282,7 @@ export function middleware(request: NextRequest) {
         if (hPilatesCityNbhdMatch) {
                     const url = request.nextUrl.clone();
                     url.pathname = '/p-c/' + hPilatesCityNbhdMatch[1] + '/' + hPilatesCityNbhdMatch[2];
-                    return NextResponse.redirect(url, 301);
+                    return yonlendir(request, url);
         }
 
     // Legacy deep /h/pilates/s/{city}/{district}/{nbhd} -> /p-c/{city}/{nbhd}
@@ -280,60 +290,60 @@ export function middleware(request: NextRequest) {
         if (hPilatesDeepMatch) {
                     const url = request.nextUrl.clone();
                     url.pathname = '/p-c/' + hPilatesDeepMatch[1] + '/' + hPilatesDeepMatch[2];
-                    return NextResponse.redirect(url, 301);
+                    return yonlendir(request, url);
         }
 
     // Other legacy /h/* -> homepage
     if (pathname.startsWith('/h/')) {
                 const url = request.nextUrl.clone();
                 url.pathname = '/';
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     // Legacy /ilan-kategori/* -> homepage
     if (pathname.startsWith('/ilan-kategori/')) {
                 const url = request.nextUrl.clone();
                 url.pathname = '/';
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     // Legacy /p-a/* (attributes) -> homepage
     if (pathname.startsWith('/p-a/')) {
                 const url = request.nextUrl.clone();
                 url.pathname = '/';
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     // Legacy /rezervasyon/* -> homepage
     if (pathname.startsWith('/rezervasyon/')) {
                 const url = request.nextUrl.clone();
                 url.pathname = '/';
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     if (pathname.startsWith('/wp-admin') || pathname.startsWith('/wp-content') || pathname.startsWith('/wp-includes') || pathname.startsWith('/wp-json')) {
                 const url = request.nextUrl.clone();
                 url.pathname = '/';
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     if (pathname.startsWith('/author/')) {
                 const url = request.nextUrl.clone();
                 url.pathname = '/hakkimizda';
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     if (pathname.startsWith('/tag/')) {
                 const url = request.nextUrl.clone();
                 url.pathname = '/blog';
-                return NextResponse.redirect(url, 301);
+                return yonlendir(request, url);
     }
 
     var cityMatch = pathname.match(/^\/([a-z-]+)-pilates-salonlari$/);
         if (cityMatch) {
                     const url = request.nextUrl.clone();
                     url.pathname = '/p-c/' + cityMatch[1];
-                    return NextResponse.redirect(url, 301);
+                    return yonlendir(request, url);
         }
 
     // Legacy SEO URLs: /p-c/{slug}-pilates -> /p-c/{slug}
@@ -341,7 +351,7 @@ export function middleware(request: NextRequest) {
         if (pcCityPilatesMatch) {
                     const url = request.nextUrl.clone();
                     url.pathname = '/p-c/' + pcCityPilatesMatch[1];
-                    return NextResponse.redirect(url, 301);
+                    return yonlendir(request, url);
         }
 
     // Legacy SEO URLs: /p-c/{city}/{nbhd}-pilates -> /p-c/{city}/{nbhd}
@@ -349,7 +359,7 @@ export function middleware(request: NextRequest) {
         if (pcCityNbhdPilatesMatch) {
                     const url = request.nextUrl.clone();
                     url.pathname = '/p-c/' + pcCityNbhdPilatesMatch[1] + '/' + pcCityNbhdPilatesMatch[2];
-                    return NextResponse.redirect(url, 301);
+                    return yonlendir(request, url);
         }
 
     return NextResponse.next();

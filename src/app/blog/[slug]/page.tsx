@@ -1,177 +1,67 @@
-import { supabase } from "@/lib/supabase";
-import { notFound } from "next/navigation";
-import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { Metadata } from "next";
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 import Art from "@/components/urun/Art";
-import { yaziUrunu, yol } from "@/lib/urunler";
-import { Calendar, ArrowLeft, Clock, Tag } from "lucide-react";
+import Yol from "@/components/Yol";
+import SohbetDugmesi from "@/components/sohbet/SohbetDugmesi";
+import { jsonld } from "@/components/urun/UrunSayfasi";
+import { meta } from "@/lib/meta";
+import { SITE, yaziUrunu, yol } from "@/lib/urunler";
+import { KALKAN, KONULAR, duzMetin, konuBul, sayfaBasligi, tumYazilar, yaziHazirla } from "@/lib/yazi";
 
 export const revalidate = 3600;
-
-const DEFAULT_IMG = "/images/default-blog.svg";
-const SITE_URL = "https://www.pilatestopu.com";
-
-async function getPost(slug: string) {
-  const { data } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-  return data;
+export const generateStaticParams = () => [];
+type P = { params: { slug: string } };
+async function getir(slug: string) {
+  const { data } = await supabase.from("blog_posts").select("*").eq("slug", slug).single();
+  return data ? { ...data, title: duzMetin(data.title), ozet: duzMetin(data.meta_description || data.excerpt || "") } : null;
 }
+const id = (s: string) => s.toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-async function getRelatedPosts(currentSlug: string) {
-  const { data } = await supabase
-    .from("blog_posts")
-    .select("id, title, slug, excerpt, image_url, focus_keyword")
-    .eq("status", "published")
-    .neq("slug", currentSlug)
-    .order("created_at", { ascending: false })
-    .limit(3);
-  return data || [];
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const y = await getir(params.slug);
+  if (!y) return { title: "Yazı bulunamadı" };
+  const m = meta(sayfaBasligi(y.title).absolute, y.ozet, `/blog/${y.slug}`);
+  return { ...m, openGraph: { ...m.openGraph, type: "article", publishedTime: y.created_at, modifiedTime: y.updated_at || y.created_at, ...(y.image_url ? { images: [y.image_url] } : {}) } };
 }
-
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = await getPost(params.slug);
-  if (!post) return { title: "Yazı Bulunamadı" };
-  const imgUrl = post.image_url || DEFAULT_IMG;
-  return {
-    title: post.title,
-    description: post.meta_description || post.excerpt,
-    keywords: post.focus_keyword ? post.focus_keyword.split(",").map(function(k: string) { return k.trim(); }) : [],
-    authors: [{ name: "PilatesTopu" }],
-    openGraph: {
-      title: post.title,
-      description: post.meta_description || post.excerpt,
-      url: SITE_URL + "/blog/" + post.slug,
-      siteName: "PilatesTopu",
-      images: [{ url: imgUrl, width: 1024, height: 680, alt: post.title }],
-      type: "article",
-      locale: "tr_TR",
-      publishedTime: post.created_at,
-      modifiedTime: post.updated_at || post.created_at,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.meta_description || post.excerpt,
-      images: [imgUrl],
-    },
-    alternates: {
-      canonical: SITE_URL + "/blog/" + post.slug,
-    },
-  };
-}
-
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = await getPost(params.slug);
-  if (!post) notFound();
-  const wordCount = (post.content || "").split(" ").length;
-  const readTime = Math.ceil(wordCount / 200);
-  const relatedPosts = await getRelatedPosts(params.slug);
-  const imgSrc = post.image_url || DEFAULT_IMG;
-  const urun = yaziUrunu(params.slug);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.meta_description || post.excerpt,
-    image: imgSrc,
-    datePublished: post.created_at,
-    dateModified: post.updated_at || post.created_at,
-    author: { "@type": "Organization", name: "PilatesTopu", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "PilatesTopu", logo: { "@type": "ImageObject", url: SITE_URL + "/images/logo.svg" } },
-    mainEntityOfPage: { "@type": "WebPage", "@id": SITE_URL + "/blog/" + post.slug },
-    wordCount: wordCount,
-    keywords: post.focus_keyword || "",
-    articleSection: "Pilates",
-    inLanguage: "tr-TR",
-  };
-
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: SITE_URL + "/blog" },
-      { "@type": "ListItem", position: 3, name: post.title, item: SITE_URL + "/blog/" + post.slug },
-    ],
-  };
-
+export default async function Page({ params }: P) {
+  if (KALKAN[params.slug]) permanentRedirect(KALKAN[params.slug]);
+  const [y, hepsi] = await Promise.all([getir(params.slug), tumYazilar()]);
+  if (!y) notFound();
+  const konu = KONULAR.find((k) => k.k === konuBul(y.slug))!;
+  const basliklar: [string, string][] = [];
+  const html = yaziHazirla(y.content || "", y.slug, hepsi.map((x) => x.slug)).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m: string, a: string, t: string) => {
+    const d = t.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim(); let k = id(d) || "bolum"; while (basliklar.some((b) => b[0] === k)) k += "-2"; basliklar.push([k, d]);
+    return `<h2 id="${k}"${a.replace(/\sid="[^"]*"/, "")}>${t}</h2>`;
+  });
+  const kelime = html.replace(/<[^>]+>/g, " ").split(/\s+/).length;
+  const parca = new Set(y.slug.split("-").filter((x: string) => x.length > 3 && x !== "pilates"));
+  const ilgili = hepsi.filter((x) => x.slug !== y.slug).map((x) => ({ x, p: x.slug.split("-").filter((s) => parca.has(s)).length * 2 + (konuBul(x.slug) === konu.k ? 1 : 0) })).sort((a, b) => b.p - a.p).slice(0, 6).map((r) => r.x);
+  const urun = yaziUrunu(params.slug), gorsel = y.image_url && !/default-blog/.test(y.image_url) ? y.image_url : null;
+  const ld = [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: y.title, description: y.ozet, ...(gorsel ? { image: gorsel } : {}), datePublished: y.created_at, dateModified: y.updated_at || y.created_at, author: { "@type": "Organization", name: "PilatesTopu", url: SITE }, publisher: { "@type": "Organization", name: "PilatesTopu", logo: { "@type": "ImageObject", url: SITE + "/images/logo.svg" } }, mainEntityOfPage: `${SITE}/blog/${y.slug}`, wordCount: kelime, inLanguage: "tr-TR" }];
   return (
-    <main className="min-h-screen bg-gray-50">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-
-      <section className="bg-white border-b border-cizgi py-10 text-murekkep">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <nav className="flex items-center gap-2 text-sm text-gri mb-4">
-            <Link href="/" className="hover:text-murekkep">Ana Sayfa</Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-murekkep">Blog</Link>
-            <span>/</span>
-            <span className="text-murekkep font-medium truncate max-w-[200px]">{post.title}</span>
-          </nav>
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">{post.title}</h1>
-          <div className="flex flex-wrap items-center gap-4 text-sm text-gri">
-            <span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{new Date(post.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}</span>
-            <span className="flex items-center gap-1"><Clock className="w-4 h-4" />{readTime} dk okuma</span>
-            {post.focus_keyword && <span className="flex items-center gap-1 bg-zemin px-2 py-0.5 rounded-full"><Tag className="w-3 h-3" />{post.focus_keyword}</span>}
-          </div>
+    <div className="kap py-8 sm:py-12">
+      <Yol y={[["Rehber", "/blog"], [konu.ad, `/blog/konu/${konu.k}/1`], [y.title, `/blog/${y.slug}`]]} />
+      <header className="max-w-4xl"><h1 className="baslik text-4xl sm:text-5xl">{y.title}</h1>
+        <p className="mt-4 text-gri">{new Date(y.updated_at || y.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}, {Math.max(1, Math.ceil(kelime / 200))} dakikalık okuma</p></header>
+      {gorsel && <Image src={gorsel} alt={y.title} width={1024} height={680} priority className="mt-8 aspect-[2/1] w-full rounded-2xl object-cover" />}
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_300px]">
+        <div className="min-w-0">
+          {basliklar.length > 3 && <details className="kart mb-8 p-5 lg:hidden"><summary className="cursor-pointer font-bold">Bu yazıda</summary><Icindekiler b={basliklar} /></details>}
+          <div className="prose prose-lg max-w-[72ch] prose-headings:font-display prose-headings:text-murekkep prose-p:leading-relaxed prose-a:text-vurgu prose-li:leading-relaxed" dangerouslySetInnerHTML={{ __html: html }} />
+          {konu.k === "saglik" || konu.k === "hamilelik" ? <p className="mt-8 rounded-2xl border border-cizgi bg-white p-5 text-gri">Bu yazı genel bilgi verir, muayenenin yerini tutmaz. Ağrın, tanın veya gebeliğin varsa başlamadan önce doktoruna danış.</p> : null}
+          <div className="kart mt-10 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-lg font-bold">Şimdi sıra sende</p><p className="text-gri">Şehrinde ders veya sana uygun malzeme bulalım.</p></div><div className="flex flex-wrap gap-2"><SohbetDugmesi akis="ders">Ders bul</SohbetDugmesi><SohbetDugmesi akis="al" className="btn-acik">Ürün sor</SohbetDugmesi></div></div>
         </div>
-      </section>
-
-      <article className="container mx-auto px-4 max-w-4xl py-10">
-        {post.image_url && (
-          <div className="mb-8 rounded-2xl overflow-hidden">
-            <Image src={imgSrc} alt={post.title} width={1024} height={680} className="w-full h-auto object-cover" priority />
-          </div>
-        )}
-        {urun && (
-          <Link href={yol(urun)} className="kart mb-8 flex items-center gap-5 p-5 hover:border-murekkep">
-            <Art tur={urun.art} className="h-16 w-20 flex-shrink-0" />
-            <span><strong className="block text-lg">{urun.ad}</strong><span className="text-gri">Fiyatlar ve seçim rehberi</span></span>
-          </Link>
-        )}
-        {post.content && (
-          <div
-            className="prose prose-lg max-w-none prose-headings:text-gray-900 prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-a:text-vurgu prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-800 prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 prose-img:rounded-xl prose-img:shadow-md"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-        )}
-      </article>
-
-      {relatedPosts.length > 0 && (
-        <section className="bg-white py-12">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">İlgili Yazılar</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {relatedPosts.map(function(rp: any) {
-                return (
-                  <Link key={rp.id} href={"/blog/" + rp.slug} className="group bg-gray-50 rounded-xl overflow-hidden hover:shadow-md transition-all">
-                    <div className="relative h-40 w-full">
-                      <Image src={rp.image_url || DEFAULT_IMG} alt={rp.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" sizes="(max-width: 768px) 100vw, 33vw" />
-                    </div>
-                    <div className="p-4">
-                      <h3 className="font-semibold text-gray-900 group-hover:text-vurgu transition-colors line-clamp-2">{rp.title}</h3>
-                      <p className="text-sm text-gray-500 mt-2 line-clamp-2">{rp.excerpt}</p>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <div className="container mx-auto px-4 max-w-4xl py-8">
-        <Link href="/blog" className="inline-flex items-center gap-2 text-vurgu hover:underline font-medium">
-          <ArrowLeft className="w-4 h-4" />
-          Tüm Yazılara Dön
-        </Link>
+        <aside className="space-y-5 lg:sticky lg:top-32">
+          {urun && <Link href={yol(urun)} className="kart block p-5 hover:border-murekkep"><Art tur={urun.art} className="h-24 w-full" /><strong className="mt-3 block text-lg">{urun.ad}</strong><span className="text-gri">Fiyat aralığı ve seçim rehberi</span></Link>}
+          {basliklar.length > 3 && <nav aria-label="Bu yazıda" className="kart hidden max-h-[60vh] overflow-y-auto p-5 lg:block"><p className="font-bold">Bu yazıda</p><Icindekiler b={basliklar} /></nav>}
+        </aside>
       </div>
-    </main>
+      <section className="mt-16"><h2 className="baslik mb-5 text-3xl">Bunları da oku</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{ilgili.map((x) => <Link key={x.slug} href={`/blog/${x.slug}`} prefetch={false} className="kart p-6 hover:border-murekkep"><h3 className="text-lg font-bold leading-snug">{x.title}</h3>{x.excerpt && <p className="mt-2 line-clamp-2 text-gri">{x.excerpt}</p>}</Link>)}</div></section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonld(ld)} />
+    </div>
   );
 }
+const Icindekiler = ({ b }: { b: [string, string][] }) => <ul className="mt-2 space-y-1.5">{b.map(([k, t]) => <li key={k}><a href={`#${k}`} className="text-gri hover:text-vurgu">{t}</a></li>)}</ul>;

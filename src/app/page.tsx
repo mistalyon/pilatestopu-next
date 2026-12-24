@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { SITE, bulSlug } from "@/lib/urunler";
 import { Kartlar, jsonld } from "@/components/urun/UrunSayfasi";
 import BoyBul from "@/components/urun/BoyBul";
+import SohbetDugmesi from "@/components/sohbet/SohbetDugmesi";
 import { Ara } from "@/components/layout/Header";
 
 export const revalidate = 3600;
@@ -39,7 +40,7 @@ export default async function Home() {
       <section><Baslik b="Pilates topu" h="/pilates-topu" l="Tüm toplar" /><Kartlar urunler={top} /></section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        {[["reformer-pilates-aleti", "Reformer mı alıyorsun?", "Yeni modellerin fiyatları, ölçüleri ve satıcıya sorulacaklar."], ["ikinci-el-reformer", "Reformerini satıyor musun?", "Marka, model ve şehri bırak. İlan ücreti yok."]].map(([s, b, m]) => {
+        {[["reformer-pilates-aleti", "Reformer mı alıyorsun?", "Yeni modellerin fiyatları, ölçüleri ve satıcıya sorulacaklar."], ["ikinci-el-reformer", "Reformerini satıyor musun?", "Alet türü, durumu ve şehri bırak. İlan ücreti yok."]].map(([s, b, m]) => {
           const u = bulSlug(s);
           return <Link key={s} href={`/urunler/${s}`} className="kart p-7 hover:border-murekkep"><h2 className="baslik text-2xl">{b}</h2><p className="mt-2 text-gri">{m}</p><span className="btn mt-5">{u.ad}</span></Link>;
         })}
@@ -51,6 +52,11 @@ export default async function Home() {
         <Baslik b="Şehrinde pilates" h="/p-c" l="Tüm şehirler" />
         <div className="flex flex-wrap gap-2">{SEHIR.map(([a, s]) => <Link key={s} href={`/p-c/${s}`} className="rounded-full border border-cizgi bg-white px-5 py-2.5 font-semibold hover:border-murekkep">{a}</Link>)}</div>
         {!!salonlar?.length && <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{salonlar.map((s) => <li key={s.slug}><Link href={`/salon/${s.slug}`} className="kart block h-full p-5 hover:border-murekkep"><strong>{s.name}</strong>{s.address && <span className="mt-1 block text-sm text-gri">{s.address}</span>}</Link></li>)}</ul>}
+      </section>
+
+      <section className="grid gap-8 rounded-3xl bg-murekkep p-7 text-white sm:p-12 lg:grid-cols-[1fr_1fr]">
+        <div><h2 className="baslik text-3xl sm:text-4xl">Pilates stüdyon mu var?</h2><p className="mt-3 max-w-[48ch] text-lg text-white/80">6 kısa adımda kendi sayfanı hazırla. Kayıt ücretsiz, yazarken sayfanın nasıl görüneceğini izlersin.</p><div className="mt-6 flex flex-wrap gap-3"><Link href="/studyonu-ekle" className="btn">Stüdyonu ekle</Link><SohbetDugmesi akis="toptan" className="inline-flex min-h-[48px] items-center rounded-xl border border-white/40 px-6 font-semibold hover:border-white">Ekipman teklifi al</SohbetDugmesi></div></div>
+        <ul className="space-y-4 self-center">{["Derslerin, olanakların ve saatlerin tek sayfada", "Şehir ve ilçe listelerinde görünürsün", "Şehrinde ders arayanların taleplerinden haberin olur", "Kullanmadığın aletler için alıcı arayabilirsin"].map((x) => <li key={x} className="flex gap-3 text-lg"><span className="mt-2.5 h-2 w-2 flex-shrink-0 rounded-full bg-vurgu" aria-hidden="true" />{x}</li>)}</ul>
       </section>
 
       <section><Baslik b="Pilates rehberi" h="/blog" l="Tüm yazılar" />

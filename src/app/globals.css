@@ -27,3 +27,4 @@ body { @apply bg-zemin font-sans text-murekkep antialiased; }
   .tablo tr:last-child td { @apply border-b-0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+@layer components { .tablo tbody th { @apply border-b border-cizgi px-4 py-3 text-left font-semibold sm:px-5; } .tablo tbody tr:last-child th { @apply border-b-0; } }

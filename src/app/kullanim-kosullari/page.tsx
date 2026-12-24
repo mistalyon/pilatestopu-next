@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 
-const SITE_URL = "https://pilatestopu.com";
+const SITE_URL = "https://www.pilatestopu.com";
 
 export const metadata: Metadata = {
-  title: "Kullanım Koşullları",
+  title: "Kullanım Koşulları",
   description:
-    "PilatesTopu.com kullanım koşullları ve hizmet şartları. Platformı kullanmadan önce lütfen okuyunuz.",
+    "PilatesTopu.com kullanım koşulları ve hizmet şartları. Platformu kullanmadan önce lütfen okuyunuz.",
   alternates: { canonical: SITE_URL + "/kullanim-kosullari" },
 };
 
 export default function KullanimKosullariPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="bg-white">
       <section className="bg-white border-b border-cizgi py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl font-bold text-murekkep">Kullanım Koşullları</h1>
+        <div className="kap px-4 ">
+          <h1 className="baslik text-4xl sm:text-5xl">Kullanım Koşulları</h1>
         </div>
       </section>
-      <section className="max-w-4xl mx-auto px-4 py-12">
-        <div className="prose max-w-none">
-          <p className="text-gray-600 mb-6">Son güncelleme: Mart 2026</p>
+      <section className="kap px-4 py-12">
+        <div className="prose max-w-[72ch]">
+          <p className="text-gray-600 mb-6">Son güncelleme: Aralık 2026</p>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Genel Koşullar</h2>
           <p className="text-gray-700 mb-4">
-            PilatesTopu.com web sitesini kullanarak aşağıdaki koşullları kabul
+            PilatesTopu.com web sitesini kullanarak aşağıdaki koşulları kabul
             etmiş sayılırsınız.
           </p>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">2. Hizmet Kapsamı</h2>
@@ -41,11 +41,11 @@ export default function KullanimKosullariPage() {
           </p>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">5. Değişiklikler</h2>
           <p className="text-gray-700">
-            PilatesTopu, bu kullanım koşulllarını önceden haber vermeksizin
+            PilatesTopu, bu kullanım koşullarını önceden haber vermeksizin
             değiştirme hakkını saklı tutar.
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

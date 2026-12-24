@@ -1,137 +1,44 @@
-import { Metadata } from "next";
-import Link from "next/link";
-import { HelpCircle, MessageCircle, Mail, ChevronDown } from "lucide-react";
+import type { Metadata } from "next";
+import Yol from "@/components/Yol";
+import SohbetDugmesi from "@/components/sohbet/SohbetDugmesi";
+import { jsonld } from "@/components/urun/UrunSayfasi";
+import { meta } from "@/lib/meta";
 
-const SITE_URL = "https://pilatestopu.com";
-
-export const metadata: Metadata = {
-  title: "Yardım Merkezi: Sık Sorulan Sorular ve Destek",
-  description:
-    "PilatesTopu hakkında sık sorulan sorular, yardım ve destek. Pilates salonları, üyelik, iş ortaklığı ve daha fazlası hakkında bilgi edinin.",
-  alternates: { canonical: SITE_URL + "/yardim" },
-};
-
-const faqs = [
-  {
-    q: "PilatesTopu nedir?",
-    a: "PilatesTopu, Türkiye genelinde pilates salonlarını, dersleri ve ekipmanları keşfetmenizi sağlayan kapsamlı bir rehber platformudur.",
-  },
-  {
-    q: "Pilates salonumu nasıl ekleyebilirim?",
-    a: "İş Ortaklığı sayfamızdan başvuru yapabilir veya WhatsApp üzerinden bizimle iletişime geçebilirsiniz.",
-  },
-  {
-    q: "Platform ücretsiz mi?",
-    a: "Evet, PilatesTopu tamamen ücretsiz bir platformdur. Kullanıcılar pilates salonlarını ücretsiz olarak arayabilir ve karşılaştırabilir.",
-  },
-  {
-    q: "Hangi şehirlerde hizmet veriyorsunuz?",
-    a: "Türkiye’nin 81 ilinde pilates salonlarını listeliyoruz. İstanbul, Ankara, İzmir, Antalya, Bursa ve daha fazlası.",
-  },
-  {
-    q: "Salon bilgileri ne kadar güncel?",
-    a: "Salon bilgileri işletme sahipleri tarafından güncellenmektedir. Herhangi bir hata fark ederseniz bize bildirmenizi rica ederiz.",
-  },
-  {
-    q: "Nasıl iletişime geçebilirim?",
-    a: "İletişim sayfamız, WhatsApp hattımız veya info@pilatestopu.com adresi üzerinden bize ulaşabilirsiniz.",
-  },
+export const metadata: Metadata = meta("Yardım: Ders, Ürün, İkinci El ve Stüdyo Kaydı", "PilatesTopu nasıl çalışır? Ders talebi, ürün fiyatları, ikinci el reformer satışı, stüdyo kaydı ve kişisel bilgiler hakkında cevaplar.", "/yardim");
+const G: [string, [string, string][]][] = [
+  ["Ders arayanlar", [
+    ["Ders talebi bıraktığımda ne oluyor?", "Şehrine, ders türüne ve saatine uyan stüdyoları arıyoruz ve sonucu bıraktığın telefondan bildiriyoruz. Talep bırakmak seni hiçbir şeye bağlamaz."],
+    ["Bu hizmet ücretli mi?", "Hayır. Site ve ders talebi, ders arayanlar için ücretsizdir. Ders ücretini doğrudan stüdyoya ödersin."],
+    ["Şehrimde neden stüdyo görünmüyor?", "Yalnız bilgisi olan stüdyoları gösteriyoruz, boş yere sahte kayıt eklemiyoruz. Talep bırakırsan listede olmayan stüdyoları da ararız."],
+    ["Listelenen stüdyoları siz mi öneriyorsunuz?", "Listede olmak tavsiye değildir. Deneme dersi alıp eğitmeni, grup sayısını ve kuralları kendin değerlendirmelisin."],
+  ]],
+  ["Ürün almak isteyenler", [
+    ["Fiyatlar nereden geliyor?", "Sayfalardaki aralıklar, 2026 içinde Türkiye'deki internet mağazalarında gördüğümüz örneklerdir. Anlık fiyat değildir; alışveriş öncesinde satıcıdan teyit et."],
+    ["Hangi pilates topunu almalıyım?", "Boyuna göre seç: 156-165 cm için 55 cm, 166-178 cm için 65 cm, 179-190 cm için 75 cm iyi bir başlangıçtır. Boya göre top bulma aracı ana sayfada."],
+    ["Stüdyom için toplu alım yapabilir miyim?", "Evet. Canlı destekte stüdyo için toptan seçeneğini kullan, adet ve şehir bilgisini bırak. Teklif için seni ararız."],
+  ]],
+  ["Ekipman satanlar", [
+    ["Reformerimi nasıl satarım?", "İkinci el sayfasından veya canlı destekten alet türünü, yaşını, durumunu, şehrini ve istediğin fiyatı bırak. Uygun alıcı olduğunda seni ararız."],
+    ["İlan ücreti var mı?", "Hayır, talep bırakmak ücretsizdir. Satışın gerçekleşeceğine dair garanti vermiyoruz."],
+    ["Ödemeyi güvenle nasıl almalıyım?", "Ürünü görmeden kapora gönderme, para hesabına geçmeden aleti teslim etme. Seri numarası ve durumunu yazan kısa bir teslim belgesi hazırla."],
+  ]],
+  ["Stüdyo ve eğitmenler", [
+    ["Stüdyomu nasıl eklerim?", "Stüdyonu ekle sayfasındaki 6 adımı doldur. Seni arayıp bilgileri doğruladıktan sonra sayfan yayına girer. Kayıt ücretsizdir."],
+    ["Bilgilerim yanlış, nasıl düzeltirim?", "Canlı destekten stüdyo adını ve doğru bilgiyi yaz. Yetkili olduğunu doğrulayıp güncelleriz."],
+    ["Stüdyomun kaldırılmasını istiyorum.", "info@pilatestopu.com adresine stüdyo adıyla yazman yeterli."],
+  ]],
+  ["Hesap ve kişisel bilgiler", [
+    ["Üye olmam gerekiyor mu?", "Hayır. Siteyi üye olmadan kullanabilirsin."],
+    ["Telefonum kimlerle paylaşılıyor?", "Talebini karşılayabilmek için gerektiğinde ilgili stüdyo veya alıcı ile paylaşılır. Bilgilerinin silinmesini istediğinde info@pilatestopu.com adresine yaz."],
+  ]],
 ];
-
-export default function YardimPage() {
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map(function (f) {
-      return {
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      };
-    }),
-  };
-
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: SITE_URL },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Yardım",
-        item: SITE_URL + "/yardim",
-      },
-    ],
-  };
-
+export default function Page() {
   return (
-    <main className="min-h-screen bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
-
-      <section className="bg-white border-b border-cizgi py-16 text-murekkep text-center">
-        <div className="container mx-auto px-4">
-          <HelpCircle className="w-12 h-12 mx-auto mb-4 opacity-80" />
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Yardım Merkezi</h1>
-          <p className="text-lg text-gri">
-            Sık sorulan sorular ve destek
-          </p>
-        </div>
-      </section>
-
-      <section className="container mx-auto px-4 py-12 max-w-3xl">
-        <h2 className="text-2xl font-bold text-gray-900 mb-8">
-          Sık Sorulan Sorular
-        </h2>
-        <div className="space-y-4">
-          {faqs.map(function (f, i) {
-            return (
-              <details
-                key={i}
-                className="group border border-gray-200 rounded-xl overflow-hidden"
-              >
-                <summary className="flex items-center justify-between p-5 cursor-pointer hover:bg-gray-50 transition">
-                  <span className="font-semibold text-gray-900">{f.q}</span>
-                  <ChevronDown className="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" />
-                </summary>
-                <div className="px-5 pb-5 text-gray-600">{f.a}</div>
-              </details>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="bg-gray-50 py-12">
-        <div className="container mx-auto px-4 max-w-3xl text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            Hala Sorunuz mu Var?
-          </h2>
-          <p className="text-gray-600 mb-6">Bize doğrudan ulaşabilirsiniz</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="https://wa.me/905446732202?text=Merhaba, yardım almak istiyorum."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-semibold transition"
-            >
-              <MessageCircle className="w-5 h-5" /> WhatsApp
-            </a>
-            <a
-              href="mailto:info@pilatestopu.com"
-              className="inline-flex items-center justify-center gap-2 bg-vurgu hover:bg-vurgu-koyu text-white px-6 py-3 rounded-full font-semibold transition"
-            >
-              <Mail className="w-5 h-5" /> E-posta Gönder
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
+    <div className="kap py-8 sm:py-12">
+      <Yol y={[["Yardım", "/yardim"]]} /><h1 className="baslik text-4xl sm:text-6xl">Nasıl yardımcı olalım?</h1>
+      <p className="mt-4 max-w-[60ch] text-lg text-gri">Sorunu aşağıda bulamazsan canlı desteğe yaz.</p><SohbetDugmesi className="btn mt-5">Canlı desteğe sor</SohbetDugmesi>
+      <div className="mt-12 space-y-12">{G.map(([b, l]) => <section key={b} className="grid gap-4 border-t border-cizgi pt-8 lg:grid-cols-[280px_1fr]"><h2 className="baslik text-2xl">{b}</h2><div className="space-y-6">{l.map(([s, c]) => <div key={s}><h3 className="text-lg font-bold">{s}</h3><p className="mt-1 max-w-[68ch] leading-relaxed text-gri">{c}</p></div>)}</div></section>)}</div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonld([{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: G.flatMap(([, l]) => l).map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }])} />
+    </div>
   );
 }

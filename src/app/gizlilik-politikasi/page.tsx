@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const SITE_URL = "https://pilatestopu.com";
+const SITE_URL = "https://www.pilatestopu.com";
 
 export const metadata: Metadata = {
   title: "Gizlilik Politikası",
@@ -11,47 +11,27 @@ export const metadata: Metadata = {
 
 export default function GizlilikPolitikasiPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="bg-white">
       <section className="bg-white border-b border-cizgi py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl font-bold text-murekkep">Gizlilik Politikası</h1>
+        <div className="kap px-4 ">
+          <h1 className="baslik text-4xl sm:text-5xl">Gizlilik Politikası</h1>
         </div>
       </section>
-      <section className="max-w-4xl mx-auto px-4 py-12">
-        <div className="prose max-w-none">
-          <p className="text-gray-600 mb-6">Son güncelleme: Mart 2026</p>
+      <section className="kap px-4 py-12">
+        <div className="prose max-w-[72ch]">
+          <p className="text-gray-600 mb-6">Son güncelleme: Aralık 2026</p>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Toplanan Veriler</h2>
-          <p className="text-gray-700 mb-4">
-            PilatesTopu.com olarak, hizmetlerimizi sunabilmek için bazı kişisel verilerinizi
-            toplayabiliriz. Bunlar; ad-soyad, e-posta adresi, telefon numarası ve iletişim
-            formu aracılığıyla gönderdiğiniz mesajlardır.
-          </p>
+          <p className="text-gray-700 mb-4">Canlı destek, talep, stüdyo kaydı ve iletişim formlarında yazdığın bilgileri alırız: ad, telefon, isteğe bağlı e-posta, şehir ve talebine ait ayrıntılar. Stüdyo kaydında işletme bilgileri de alınır.</p>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">2. Verilerin Kullanımı</h2>
-          <p className="text-gray-700 mb-4">
-            Toplanan veriler; hizmet kalitesinin artırılması, iletişim
-            taleplerinin yanıtlanması ve platform geliştirme amaçlı
-            kullanılır. Verileriniz üçüncü taraflarla
-            paylaşılmaz.
-          </p>
+          <p className="text-gray-700 mb-4">Bilgileri talebini cevaplamak ve seni aramak için kullanırız. Talebini karşılamak için gerekirse ilgili stüdyo, satıcı veya alıcı ile paylaşırız. Reklam amacıyla satmayız. Talepler, kendi müşteri takip sistemimizde ve veritabanı sağlayıcımızda saklanır.</p>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">3. Çerezler (Cookies)</h2>
-          <p className="text-gray-700 mb-4">
-            Sitemizde kullanıcı deneyimini iyileştirmek için çerezler
-            kullanılmaktadır. Tarayıcı ayarlarınızdan çerez
-            tercihlerinizi yönetebilirsiniz.
-          </p>
+          <p className="text-gray-700 mb-4">Yarım kalan sohbet ve stüdyo kaydı, geri döndüğünde sürsün diye yalnız kendi cihazında saklanır. Tarayıcı verilerini temizleyerek silebilirsin. Canlı destek ekibine bağlandığında sohbet penceresi kendi çerezini kullanabilir.</p>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">4. Veri Güvenliği</h2>
-          <p className="text-gray-700 mb-4">
-            Verileriniz SSL şifreleme ile korunmakta ve güvenli sunucularda
-            saklanmaktadır. KVKK kapsamında haklarınızı kullanmak için
-            bizimle iletişime geçebilirsiniz.
-          </p>
+          <p className="text-gray-700 mb-4">Bağlantı şifrelidir. KVKK kapsamında bilgilerini görme, düzeltme ve silme hakkın var. Bunun için info@pilatestopu.com adresine yaz.</p>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">5. İletişim</h2>
-          <p className="text-gray-700">
-            Gizlilik politikamız hakkında sorularınız için iletişim
-            sayfamız üzerinden bize ulaşabilirsiniz.
-          </p>
+          <p className="text-gray-700">Sorun olursa info@pilatestopu.com adresinden veya iletişim sayfasından bize ulaşabilirsin.</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

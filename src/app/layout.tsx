@@ -4,7 +4,7 @@ import Script from 'next/script';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import WhatsAppButton from '@/components/layout/WhatsAppButton';
+import Sohbet from '@/components/sohbet/Sohbet';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -57,7 +57,7 @@ export default function RootLayout({
         <Suspense><Header /></Suspense>
         <main className="min-h-screen">{children}</main>
         <Footer />
-          <WhatsAppButton />
+        <Sohbet />
         {/* Elle <head> yazma: boş GA kimliği ("") orada metin sayılıp bütün sayfayı söktürüyordu. */}
         {GA_ID ? (
           <>

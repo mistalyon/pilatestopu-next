@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BoyTablosu, Kartlar, Sss, jsonld } from "@/components/urun/UrunSayfasi";
 import BoyBul from "@/components/urun/BoyBul";
 import TalepFormu from "@/components/urun/TalepFormu";
-import { SITE, URUNLER, KAYNAK, tl, yol } from "@/lib/urunler";
+import { SITE, TOP_SSS, URUNLER, enAz, enCok, tl, yol } from "@/lib/urunler";
 
 const URL_ = SITE + "/pilates-topu";
 const title = "Pilates Topu: Boya Göre Seçim, Çeşitleri ve Fiyatları";
@@ -12,15 +12,8 @@ const description = "Hangi pilates topu sana uygun? Boya göre ölçü hesaplama
 export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: URL_ }, openGraph: { title, description, url: URL_, type: "website", locale: "tr_TR", siteName: "PilatesTopu" } };
 
 const toplar = URUNLER.filter((u) => u.grup === "top");
-const aralik = toplar.filter((u) => u.fiyat).map((u) => ({ u, min: Math.min(...u.fiyat!.map((f) => f.tl)), max: Math.max(...u.fiyat!.map((f) => f.tl)), k: [...new Set(u.fiyat!.map((f) => KAYNAK[f.kaynak]))].join(", ") }));
-const sss: [string, string][] = [
-  ["Pilates topu kaç cm olmalı?", "Boyuna göre: 165 cm ve altı için 55 cm, 166-179 cm için 65 cm, 180-190 cm için 75 cm, daha uzun boylar için 85 cm."],
-  ["Pilates topu ne kadar?", "Aralık 2026'da gördüğümüz 65 cm toplar 348 TL ile 799,90 TL arasındaydı. 20-25 cm mini toplar 123 TL'den, bosu topları yaklaşık 1.500 TL'den başlıyordu."],
-  ["Pilates topu nerede satılır?", "Spor mağazalarında, internetteki pazaryerlerinde ve dönemsel olarak zincir marketlerde satılır. Nereden alırsan al, kutuda çap, taşıma kapasitesi ve anti-burst bilgisini ara."],
-  ["Pilates topu kaç kilo taşır?", "Modele göre değişir ve kutuda yazar. İki değer verilmişse hareketli kullanım değerini esas al; kapasite yazmayan topu alma."],
-  ["Pilates topu patlar mı?", "Anti-burst toplar delindiğinde birden patlamaz, havasını yavaş bırakır. Yine de sivri eşyalardan ve sıcak radyatörden uzak tut."],
-  ["En iyi pilates topu markası hangisi?", "Tek bir en iyi marka yok. Doğru çap, yazılı taşıma kapasitesi, anti-burst yapı ve pompanın dahil olması markadan önce gelir."],
-];
+const fiyatli = toplar.filter((u) => u.fiyat);
+const sss = TOP_SSS;
 
 export default function Page() {
   const ld = [
@@ -43,13 +36,30 @@ export default function Page() {
         <h2 className="baslik text-3xl">Pilates topu fiyatları</h2>
         <div className="kart mt-4 overflow-x-auto"><table className="tablo">
           <caption className="sr-only">Pilates topu türlerine göre fiyat aralığı</caption>
-          <thead><tr><th scope="col">Tür</th><th scope="col">Gördüğümüz aralık</th><th scope="col">Nerede</th></tr></thead>
-          <tbody>{aralik.map(({ u, min, max, k }) => <tr key={u.slug}><td><Link href={yol(u)} className="font-semibold underline decoration-cizgi underline-offset-4 hover:decoration-vurgu">{u.ad}</Link></td><td>{min === max ? tl(min) : `${tl(min)} - ${tl(max)}`}</td><td className="text-gri">{k}</td></tr>)}</tbody>
+          <thead><tr><th scope="col">Tür</th><th scope="col">Gördüğümüz aralık</th><th scope="col">Kime uygun</th></tr></thead>
+          <tbody>{fiyatli.map((u) => <tr key={u.slug}><td><Link href={yol(u)} className="font-semibold underline decoration-cizgi underline-offset-4 hover:decoration-vurgu">{u.ad}</Link></td><td>{enAz(u) === enCok(u) ? tl(enAz(u)!) : `${tl(enAz(u)!)} - ${tl(enCok(u)!)}`}</td><td className="text-gri">{u.ozet[0][1]}</td></tr>)}</tbody>
         </table></div>
-        <p className="mt-3 text-sm text-gri">2026 içinde gördüğümüz örnek fiyatlardır, değişebilir. Bu ürünleri biz satmıyoruz.</p>
+        <p className="mt-3 text-sm text-gri">2026 içinde Türkiye'deki internet mağazalarında gördüğümüz örneklerdir, değişebilir.</p>
       </section>
+      <HubMetni />
       <div className="grid gap-12 lg:grid-cols-[1fr_400px]"><Sss sss={sss} /><Suspense><TalepFormu urun="Pilates topu" /></Suspense></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonld(ld)} />
     </div>
   );
 }
+
+function HubMetni() {
+  return (
+    <section className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
+      {METIN.map(([b, ps]) => <div key={b}><h2 className="baslik text-2xl sm:text-3xl">{b}</h2>{ps.map((x) => <p key={x} className="mt-3 max-w-[65ch] text-[17px] leading-relaxed text-gri">{x}</p>)}</div>)}
+    </section>
+  );
+}
+const METIN: [string, string[]][] = [
+  ["Pilates topu ne işe yarar?", ["Pilates topu, altına aldığın yüzeyi hareketli hale getirir. Vücudun dengeyi korumak için karın, bel ve kalça çevresindeki kasları sürekli küçük düzeltmelerle çalıştırır. Aynı topla kuvvet, esneme, denge ve oturma çalışması yapılabilir.", "Tek başına kilo verdirmez; düzenli hareket, beslenme ve uyku ile birlikte anlamlı olur."]],
+  ["Hangi top türünü seçmeliyim?", ["Tek top alacaksan boyuna uygun yuvarlak topla başla. Denge konusunda çekiniyorsan fıstık top, ayakta denge ve bacak çalışacaksan bosu, iç bacak ve karın detayı için mini top uygundur.", "Dikenli top kaymayı azaltır ve masaj hissi verir. Hamilelikte ayrı bir top gerekmez, boyuna uygun ve anti-burst yapıda bir top yeterlidir."]],
+  ["Anti-burst ne demek?", ["Anti-burst, topun delindiğinde balon gibi patlamak yerine havasını yavaş bırakmasını anlatır. Üzerinde oturan kişinin aniden yere düşme tehlikesini azaltır.", "Bu özellik topu delinmez yapmaz. Yerdeki sivri nesneleri yine kontrol etmen ve taşıma kapasitesine uyman gerekir."]],
+  ["Topu doğru şişirmek neden önemli?", ["Aynı top 5 cm eksik şişirildiğinde bir alt ölçü gibi davranır. Duvara çap kadar yükseklikte bant yapıştırıp ölçmek, gözle bakmaktan çok daha güvenilirdir.", "Yeni topu önce yüzde 80 şişir, bir gün beklet ve sonra tamamla. Malzeme esner ve gerçek ölçüsüne oturur."]],
+  ["Güvenli kullanım", ["Kaymayan bir zeminde, çıplak ayakla ve ilk günlerde duvarın yanında çalış. Topun üzerinde ayakta durma. Ağrı, baş dönmesi veya uyuşma hissedersen bırak.", "Bel fıtığı, yeni ameliyat, gebelik veya denge sorunu varsa başlamadan önce doktoruna ya da fizyoterapistine danış."]],
+  ["Ne zaman değiştirmeli?", ["Yüzeyde çatlak, beyaz çizgi veya şişkinlik gördüğünde topu bırak. Birkaç günde bir inen topta önce tıpayı değiştir; sorun sürüyorsa gözle görünmeyen bir delik vardır.", "Yamalanmış topu oturma ve yatma için kullanma."]],
+];
