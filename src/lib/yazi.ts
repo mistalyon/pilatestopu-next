@@ -105,7 +105,7 @@ export function yaziHazirla(html: string, slug: string, slugs: string[]): string
   kok.querySelectorAll("h2,h3,h4").forEach((h) => {
     if (MARKA.test(h.text) && !egitim) { h.set_content(h.text.replace(MARKA_G, "").replace(/\s+/g, " ").trim()); if (h.text.length < 8) { h.remove(); return; } }
     // Metin düğümünde nextSibling yok; sıradaki etiketi ebeveynden bul.
-    const kardes = h.parentNode.childNodes, sonra = kardes.slice(kardes.indexOf(h) + 1).find((x) => x.nodeType === NodeType.ELEMENT_NODE || x.text.trim());
+    const kardes = h.parentNode!.childNodes, sonra = kardes.slice(kardes.indexOf(h) + 1).find((x) => x.nodeType === NodeType.ELEMENT_NODE || x.text.trim());
     const el = sonra as HTMLElement | undefined;
     if (!el || (el.tagName && /^H[2-4]$/.test(el.tagName) && Number(el.tagName[1]) <= Number(h.tagName[1]))) h.remove();
   });

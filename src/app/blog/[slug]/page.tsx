@@ -23,7 +23,9 @@ const id = (s: string) => s.toLocaleLowerCase("tr").replace(/ı/g, "i").replace(
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const y = await getir(params.slug);
   if (!y) return { title: "Yazı bulunamadı" };
-  const m = meta(sayfaBasligi(y.title).absolute, y.ozet, `/blog/${y.slug}`);
+  // Kısaltınca başka bir yazıyla aynı başlığa düşüyorsa uzun hali kalır.
+  const kisa = sayfaBasligi(y.title).absolute, ayni = (await tumYazilar()).some((x) => x.slug !== y.slug && sayfaBasligi(x.title).absolute === kisa);
+  const m = meta(ayni ? y.title : kisa, y.ozet, `/blog/${y.slug}`);
   return { ...m, openGraph: { ...m.openGraph, type: "article", publishedTime: y.created_at, modifiedTime: y.updated_at || y.created_at, ...(y.image_url ? { images: [y.image_url] } : {}) } };
 }
 export default async function Page({ params }: P) {
