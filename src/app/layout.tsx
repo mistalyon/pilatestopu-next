@@ -17,9 +17,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'PilatesTopu.com' }],
   creator: 'PilatesTopu',
   publisher: 'PilatesTopu',
-  icons: {
-    icon: '/images/favicon.svg',
-  },
   metadataBase: new URL('https://www.pilatestopu.com'),
   openGraph: {
     type: 'website',
@@ -45,14 +42,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GSC_ID || '',
-  },
+  verification: { google: process.env.NEXT_PUBLIC_GSC_ID || undefined },
+  formatDetection: { telephone: false, date: false, address: false, email: false },
 };
-
-// Stil güvencesi: bir eklenti sayfayı bozup React'e baştan kurdurursa stil dosyası <head>'den düşebiliyor.
-// Bu küçük betik dosyanın hep yerinde olmasını sağlar.
-const STIL_GUVENCESI = `(function(){var h=[],d=document;function b(){d.querySelectorAll('link[rel="stylesheet"][href^="/_next/"]').forEach(function(l){var u=l.getAttribute('href');if(h.indexOf(u)<0)h.push(u)})}function k(){b();if(!d.head)return;h.forEach(function(u){if(!d.querySelector('link[rel="stylesheet"][href="'+u+'"]')){var l=d.createElement('link');l.rel='stylesheet';l.href=u;d.head.appendChild(l)}})}b();new MutationObserver(k).observe(d,{childList:true,subtree:true})})()`;
 
 export default function RootLayout({
   children,
@@ -61,33 +53,20 @@ export default function RootLayout({
 }) {
   return (
     <html lang="tr">
-      <head>
-        {GA_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA_ID}', {
-                  page_title: document.title,
-                  page_location: window.location.href,
-                });
-              `}
-            </Script>
-          </>
-        )}
-      </head>
       <body className="antialiased">
-        <script dangerouslySetInnerHTML={{ __html: STIL_GUVENCESI }} />
         <Suspense><Header /></Suspense>
         <main className="min-h-screen">{children}</main>
         <Footer />
           <WhatsAppButton />
+        {/* Elle <head> yazma: boş GA kimliği ("") orada metin sayılıp bütün sayfayı söktürüyordu. */}
+        {GA_ID ? (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );
