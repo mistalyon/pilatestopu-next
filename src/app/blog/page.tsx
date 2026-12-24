@@ -7,7 +7,7 @@ import { Calendar, ArrowRight } from "lucide-react";
 export const revalidate = 60;
 
 const DEFAULT_BLOG_IMAGE = "/images/default-blog.svg";
-const SITE_URL = "https://pilatestopu.com";
+const SITE_URL = "https://www.pilatestopu.com";
 
 export const metadata: Metadata = {
   title: "Pilates Blog: Egzersizler, Rehberler ve Beslenme Önerileri",
@@ -56,11 +56,11 @@ export default async function BlogPage() {
   return (
     <main className="min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="bg-gradient-to-r from-[#730EC3] to-[#E91E90] py-16 text-white text-center">
+      <section className="bg-white border-b border-cizgi py-16 text-murekkep text-center">
         <div className="container mx-auto px-4">
-          <p className="text-sm text-white/80 mb-2">Ana Sayfa / Blog</p>
+          <p className="text-sm text-gri mb-2">Ana Sayfa / Blog</p>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Pilates Blog</h1>
-          <p className="text-lg text-white/90">Pilates dünyasından yazılar, rehberler ve öneriler</p>
+          <p className="text-lg text-gri">Pilates dünyasından yazılar, rehberler ve öneriler</p>
         </div>
       </section>
       <section className="container mx-auto px-4 py-12">
@@ -72,18 +72,18 @@ export default async function BlogPage() {
                   <div className="relative h-48 w-full overflow-hidden">
                     <Image src={post.image_url || DEFAULT_BLOG_IMAGE} alt={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
                     {post.focus_keyword && (
-                      <span className="absolute top-3 left-3 bg-[#730EC3] text-white text-xs px-3 py-1 rounded-full font-medium">{post.focus_keyword}</span>
+                      <span className="absolute top-3 left-3 bg-vurgu text-white text-xs px-3 py-1 rounded-full font-medium">{post.focus_keyword}</span>
                     )}
                   </div>
                   <div className="p-6 flex flex-col flex-1">
-                    <h2 className="text-lg font-bold text-gray-900 group-hover:text-[#730EC3] transition-colors mb-3 line-clamp-2">{post.title}</h2>
+                    <h2 className="text-lg font-bold text-gray-900 group-hover:text-vurgu transition-colors mb-3 line-clamp-2">{post.title}</h2>
                     <p className="text-gray-600 text-sm line-clamp-2 mb-4 flex-1">{post.excerpt}</p>
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1 text-xs text-gray-400">
                         <Calendar className="w-3 h-3" />
                         {new Date(post.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}
                       </span>
-                      <span className="flex items-center gap-1 text-xs text-[#730EC3] font-medium group-hover:gap-2 transition-all">
+                      <span className="flex items-center gap-1 text-xs text-vurgu font-medium group-hover:gap-2 transition-all">
                         Devamı <ArrowRight className="w-3 h-3" />
                       </span>
                     </div>

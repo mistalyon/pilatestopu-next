@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default function KullanimKosullariPage() {
   return (
     <main className="min-h-screen bg-white">
-      <section className="bg-gradient-to-r from-purple-700 via-purple-600 to-pink-500 py-12">
+      <section className="bg-white border-b border-cizgi py-12">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl font-bold text-white">Kullanım Koşullları</h1>
+          <h1 className="text-4xl font-bold text-murekkep">Kullanım Koşullları</h1>
         </div>
       </section>
       <section className="max-w-4xl mx-auto px-4 py-12">

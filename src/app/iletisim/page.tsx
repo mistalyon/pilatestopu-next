@@ -33,7 +33,7 @@ export default function IletisimPage() {
 
   return (
     <>
-      <section className="bg-gradient-to-b from-[#F2DFF4] to-white py-12">
+      <section className="bg-white border-b border-cizgi py-12">
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">İletişim</h1>
           <p className="text-gray-600">Sorularınız ve önerileriniz için bize ulaşın</p>
@@ -46,18 +46,18 @@ export default function IletisimPage() {
             <div>
               <h2 className="text-xl font-bold text-gray-900 mb-4">İletişim Bilgileri</h2>
               <div className="space-y-4">
-                <a href="tel:+905446732202" className="flex items-center gap-3 text-gray-600 hover:text-[#730EC3] transition-colors">
-                  <div className="w-10 h-10 bg-[#730EC3]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-5 h-5 text-[#730EC3]" />
+                <a href="tel:+905446732202" className="flex items-center gap-3 text-gray-600 hover:text-vurgu transition-colors">
+                  <div className="w-10 h-10 bg-vurgu/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-5 h-5 text-vurgu" />
                   </div>
                   <div>
                     <p className="text-sm text-gray-400">Telefon</p>
                     <p className="font-medium">+90 544 673 22 02</p>
                   </div>
                 </a>
-                <a href="mailto:info@pilatestopu.com" className="flex items-center gap-3 text-gray-600 hover:text-[#730EC3] transition-colors">
-                  <div className="w-10 h-10 bg-[#730EC3]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-[#730EC3]" />
+                <a href="mailto:info@pilatestopu.com" className="flex items-center gap-3 text-gray-600 hover:text-vurgu transition-colors">
+                  <div className="w-10 h-10 bg-vurgu/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-5 h-5 text-vurgu" />
                   </div>
                   <div>
                     <p className="text-sm text-gray-400">E-posta</p>
@@ -65,8 +65,8 @@ export default function IletisimPage() {
                   </div>
                 </a>
                 <div className="flex items-center gap-3 text-gray-600">
-                  <div className="w-10 h-10 bg-[#730EC3]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-[#730EC3]" />
+                  <div className="w-10 h-10 bg-vurgu/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-vurgu" />
                   </div>
                   <div>
                     <p className="text-sm text-gray-400">Konum</p>
@@ -93,7 +93,7 @@ export default function IletisimPage() {
                 <p className="text-gray-600 mb-4">En kısa sürede size dönüş yapacağız.</p>
                 <button
                   onClick={() => setStatus("idle")}
-                  className="text-[#730EC3] font-medium hover:underline"
+                  className="text-vurgu font-medium hover:underline"
                 >
                   Yeni mesaj gönder
                 </button>
@@ -112,7 +112,7 @@ export default function IletisimPage() {
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#730EC3]/30 focus:border-[#730EC3] text-sm"
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-vurgu/30 focus:border-vurgu text-sm"
                     />
                   </div>
                   <div>
@@ -122,7 +122,7 @@ export default function IletisimPage() {
                       required
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#730EC3]/30 focus:border-[#730EC3] text-sm"
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-vurgu/30 focus:border-vurgu text-sm"
                     />
                   </div>
                 </div>
@@ -133,7 +133,7 @@ export default function IletisimPage() {
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#730EC3]/30 focus:border-[#730EC3] text-sm"
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-vurgu/30 focus:border-vurgu text-sm"
                     />
                   </div>
                   <div>
@@ -142,7 +142,7 @@ export default function IletisimPage() {
                       type="text"
                       value={form.subject}
                       onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#730EC3]/30 focus:border-[#730EC3] text-sm"
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-vurgu/30 focus:border-vurgu text-sm"
                     />
                   </div>
                 </div>
@@ -153,13 +153,13 @@ export default function IletisimPage() {
                     rows={5}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#730EC3]/30 focus:border-[#730EC3] text-sm resize-none"
+                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-vurgu/30 focus:border-vurgu text-sm resize-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="flex items-center justify-center gap-2 bg-[#730EC3] hover:bg-[#5a0b9a] disabled:bg-gray-400 text-white font-medium py-3 px-6 rounded-xl transition-colors w-full"
+                  className="flex items-center justify-center gap-2 bg-vurgu hover:bg-vurgu-koyu disabled:bg-gray-400 text-white font-medium py-3 px-6 rounded-xl transition-colors w-full"
                 >
                   <Send className="w-4 h-4" />
                   {status === "loading" ? "Gönderiliyor..." : "Mesaj Gönder"}

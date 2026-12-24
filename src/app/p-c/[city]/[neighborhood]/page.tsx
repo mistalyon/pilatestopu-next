@@ -227,7 +227,7 @@ export default async function NeighborhoodPage({ params }: Props) {
       </nav>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-purple-50 via-pink-50 to-purple-100 py-16">
+      <section className="bg-white border-b border-cizgi py-16">
         <div className="max-w-7xl mx-auto px-4">
           <Link
             href={`/p-c/${city.slug}`}
@@ -238,7 +238,7 @@ export default async function NeighborhoodPage({ params }: Props) {
           </Link>
 
           <div className="flex items-center gap-3 mb-4">
-            <div className="bg-purple-600 text-white p-3 rounded-xl">
+            <div className="bg-purple-600 text-murekkep p-3 rounded-xl">
               <Navigation className="w-8 h-8" />
             </div>
             <div>
@@ -310,7 +310,7 @@ export default async function NeighborhoodPage({ params }: Props) {
                   href={`/salon/${place.slug}`}
                   className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group hover:-translate-y-1"
                 >
-                  <div className="bg-gradient-to-r from-purple-600 to-pink-500 h-32 flex items-center justify-center">
+                  <div className="bg-zemin h-32 flex items-center justify-center">
                     <Building2 className="w-12 h-12 text-white/80" />
                   </div>
                   <div className="p-5">
@@ -408,12 +408,12 @@ export default async function NeighborhoodPage({ params }: Props) {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-purple-600 to-pink-500 text-white">
+      <section className="py-16 bg-white border-b border-cizgi text-murekkep">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
             {neighborhood.name} Pilates Salonunuzu Ekleyin
           </h2>
-          <p className="text-purple-100 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-gri text-lg mb-8 max-w-2xl mx-auto">
             {neighborhood.name} bölgesinde pilates salonu işletiyorsanız,
             PilatesTopu&apos;da ücretsiz olarak yerinizi alın ve yeni üyeler kazanmaya başlayın.
           </p>
@@ -426,7 +426,7 @@ export default async function NeighborhoodPage({ params }: Props) {
             </Link>
             <Link
               href="/iletisim"
-              className="border-2 border-white text-white px-8 py-3 rounded-xl font-bold hover:bg-white/10 transition-colors"
+              className="border-2 border-white text-murekkep px-8 py-3 rounded-xl font-bold hover:bg-zemin transition-colors"
             >
               Bize Ulaşın
             </Link>

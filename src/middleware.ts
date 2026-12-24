@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 
 const redirectMap: Record<string, string> = {
         '/category/pilates-egersizleri': '/blog',
-        '/category/pilates-ekipmanlari': '/blog',
+        '/category/pilates-ekipmanlari': '/urunler',
         '/category/pilates-turleri': '/blog',
         '/category/saglikli-yasam': '/blog',
         '/category/diger': '/blog',
@@ -45,8 +45,9 @@ const redirectMap: Record<string, string> = {
         // WP system pages -> redirect to appropriate pages
         '/faqs': '/yardim',
         '/isletme-ekle': '/is-ortakligi',
-        '/shop': '/',
-        '/shop-2': '/',
+        '/shop': '/urunler',
+        '/ikinci-el': '/urunler/ikinci-el-reformer',
+        '/shop-2': '/urunler',
         '/cart': '/',
         '/cart-2': '/',
         '/checkout': '/',

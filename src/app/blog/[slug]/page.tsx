@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
+import Art from "@/components/urun/Art";
+import { yaziUrunu, yol } from "@/lib/urunler";
 import { Calendar, ArrowLeft, Clock, Tag } from "lucide-react";
 
 export const revalidate = 3600;
@@ -69,6 +71,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   const readTime = Math.ceil(wordCount / 200);
   const relatedPosts = await getRelatedPosts(params.slug);
   const imgSrc = post.image_url || DEFAULT_IMG;
+  const urun = yaziUrunu(params.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -79,7 +82,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     datePublished: post.created_at,
     dateModified: post.updated_at || post.created_at,
     author: { "@type": "Organization", name: "PilatesTopu", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "PilatesTopu", logo: { "@type": "ImageObject", url: "/images/logo.svg" } },
+    publisher: { "@type": "Organization", name: "PilatesTopu", logo: { "@type": "ImageObject", url: SITE_URL + "/images/logo.svg" } },
     mainEntityOfPage: { "@type": "WebPage", "@id": SITE_URL + "/blog/" + post.slug },
     wordCount: wordCount,
     keywords: post.focus_keyword || "",
@@ -102,31 +105,39 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <section className="bg-gradient-to-r from-[#730EC3] to-[#E91E90] py-10 text-white">
+      <section className="bg-white border-b border-cizgi py-10 text-murekkep">
         <div className="container mx-auto px-4 max-w-4xl">
-          <nav className="flex items-center gap-2 text-sm text-white/70 mb-4">
-            <Link href="/" className="hover:text-white">Ana Sayfa</Link>
+          <nav className="flex items-center gap-2 text-sm text-gri mb-4">
+            <Link href="/" className="hover:text-murekkep">Ana Sayfa</Link>
             <span>/</span>
-            <Link href="/blog" className="hover:text-white">Blog</Link>
+            <Link href="/blog" className="hover:text-murekkep">Blog</Link>
             <span>/</span>
-            <span className="text-white font-medium truncate max-w-[200px]">{post.title}</span>
+            <span className="text-murekkep font-medium truncate max-w-[200px]">{post.title}</span>
           </nav>
           <h1 className="text-3xl md:text-4xl font-bold mb-4">{post.title}</h1>
-          <div className="flex flex-wrap items-center gap-4 text-sm text-white/80">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-gri">
             <span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{new Date(post.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}</span>
             <span className="flex items-center gap-1"><Clock className="w-4 h-4" />{readTime} dk okuma</span>
-            {post.focus_keyword && <span className="flex items-center gap-1 bg-white/20 px-2 py-0.5 rounded-full"><Tag className="w-3 h-3" />{post.focus_keyword}</span>}
+            {post.focus_keyword && <span className="flex items-center gap-1 bg-zemin px-2 py-0.5 rounded-full"><Tag className="w-3 h-3" />{post.focus_keyword}</span>}
           </div>
         </div>
       </section>
 
       <article className="container mx-auto px-4 max-w-4xl py-10">
-        <div className="mb-8 rounded-2xl overflow-hidden shadow-lg">
-          <Image src={imgSrc} alt={post.title} width={1024} height={680} className="w-full h-auto object-cover" priority />
-        </div>
+        {post.image_url && (
+          <div className="mb-8 rounded-2xl overflow-hidden">
+            <Image src={imgSrc} alt={post.title} width={1024} height={680} className="w-full h-auto object-cover" priority />
+          </div>
+        )}
+        {urun && (
+          <Link href={yol(urun)} className="kart mb-8 flex items-center gap-5 p-5 hover:border-murekkep">
+            <Art tur={urun.art} className="h-16 w-20 flex-shrink-0" />
+            <span><strong className="block text-lg">{urun.ad}</strong><span className="text-gri">Fiyatlar ve seçim rehberi</span></span>
+          </Link>
+        )}
         {post.content && (
           <div
-            className="prose prose-lg max-w-none prose-headings:text-gray-900 prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-a:text-[#730EC3] prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-800 prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 prose-img:rounded-xl prose-img:shadow-md"
+            className="prose prose-lg max-w-none prose-headings:text-gray-900 prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-a:text-vurgu prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-800 prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 prose-img:rounded-xl prose-img:shadow-md"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         )}
@@ -144,7 +155,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                       <Image src={rp.image_url || DEFAULT_IMG} alt={rp.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" sizes="(max-width: 768px) 100vw, 33vw" />
                     </div>
                     <div className="p-4">
-                      <h3 className="font-semibold text-gray-900 group-hover:text-[#730EC3] transition-colors line-clamp-2">{rp.title}</h3>
+                      <h3 className="font-semibold text-gray-900 group-hover:text-vurgu transition-colors line-clamp-2">{rp.title}</h3>
                       <p className="text-sm text-gray-500 mt-2 line-clamp-2">{rp.excerpt}</p>
                     </div>
                   </Link>
@@ -156,7 +167,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       )}
 
       <div className="container mx-auto px-4 max-w-4xl py-8">
-        <Link href="/blog" className="inline-flex items-center gap-2 text-[#730EC3] hover:underline font-medium">
+        <Link href="/blog" className="inline-flex items-center gap-2 text-vurgu hover:underline font-medium">
           <ArrowLeft className="w-4 h-4" />
           Tüm Yazılara Dön
         </Link>

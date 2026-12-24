@@ -9,11 +9,10 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
   title: {
-    default: 'Türkiye\'nin Pilates Rehberi: Salonlar, Dersler & Ekipmanlar | PilatesTopu',
+    default: 'Pilates Topu, Pilates Ürünleri ve Stüdyolar | PilatesTopu',
     template: '%s | PilatesTopu',
   },
-  description: 'Pilates hakkında her şey! Türkiye\'deki en iyi pilates salonları, pilates dersleri (reformer, mat), egzersiz rehberleri ve ekipmanlar için kaynağınız.',
-  keywords: ['pilates', 'pilates salonları', 'reformer pilates', 'mat pilates', 'klinik pilates', 'pilates dersleri', 'türkiye pilates'],
+  description: 'Boyuna uygun pilates topunu bul, pilates ürünlerinin fiyatlarını karşılaştır, reformer al veya sat, şehrindeki stüdyoları gör.',
   authors: [{ name: 'PilatesTopu.com' }],
   creator: 'PilatesTopu',
   publisher: 'PilatesTopu',
@@ -21,30 +20,18 @@ export const metadata: Metadata = {
     icon: '/images/favicon.svg',
   },
   metadataBase: new URL('https://www.pilatestopu.com'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     locale: 'tr_TR',
     url: 'https://www.pilatestopu.com',
     siteName: 'PilatesTopu',
     title: 'Türkiye\'nin Pilates Rehberi | PilatesTopu',
-    description: 'Türkiye\'nin en kapsamlı pilates rehberi. 81 ilde pilates salonları, reformer pilates, mat pilates ve daha fazlası.',
-    images: [
-      {
-        url: '/images/default-blog.svg',
-        width: 783,
-        height: 1024,
-        alt: 'PilatesTopu - Türkiye Pilates Rehberi',
-      },
-    ],
+    description: 'Türkiye için pilates rehberi. Pilates topu, ürünler, reformer ve stüdyolar.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Türkiye\'nin Pilates Rehberi | PilatesTopu',
-    description: 'Türkiye\'nin en kapsamlı pilates rehberi. 81 ilde pilates salonları.',
-    images: ['/images/default-blog.svg'],
+    description: 'Türkiye için pilates rehberi. Pilates topu, ürünler, reformer ve stüdyolar.',
   },
   robots: {
     index: true,

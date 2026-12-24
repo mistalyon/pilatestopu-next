@@ -106,11 +106,11 @@ export default async function SalonDetailPage({ params }: Props) {
     telephone: place.phone || undefined,
     url: place.website || pageUrl,
     image: place.featured_image || undefined,
-    aggregateRating: place.rating
+    aggregateRating: place.rating && place.review_count
       ? {
           "@type": "AggregateRating",
           ratingValue: place.rating,
-          reviewCount: place.review_count || 1,
+          reviewCount: place.review_count,
           bestRating: 5,
         }
       : undefined,
@@ -143,16 +143,16 @@ export default async function SalonDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="bg-gradient-to-b from-[#F2DFF4] to-white py-8">
+      <section className="bg-white border-b border-cizgi py-8">
         <div className="container mx-auto px-4 max-w-4xl">
           <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6 flex-wrap">
-            <Link href="/" className="hover:text-[#730EC3]">Ana Sayfa</Link>
+            <Link href="/" className="hover:text-vurgu">Ana Sayfa</Link>
             <ChevronRight className="w-3 h-3" />
-            <Link href="/p-c" className="hover:text-[#730EC3]">Salonlar</Link>
+            <Link href="/p-c" className="hover:text-vurgu">Salonlar</Link>
             <ChevronRight className="w-3 h-3" />
-            <Link href={`/p-c/${citySlug}`} className="hover:text-[#730EC3]">{cityName}</Link>
+            <Link href={`/p-c/${citySlug}`} className="hover:text-vurgu">{cityName}</Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="text-[#730EC3] font-medium">{place.name}</span>
+            <span className="text-vurgu font-medium">{place.name}</span>
           </nav>
 
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">{place.name}</h1>
@@ -180,7 +180,7 @@ export default async function SalonDetailPage({ params }: Props) {
                 {placeTypes.map((pt: any) => (
                   <span
                     key={pt.slug}
-                    className="bg-[#730EC3]/10 text-[#730EC3] px-2 py-0.5 rounded-full text-xs font-medium"
+                    className="bg-vurgu/10 text-vurgu px-2 py-0.5 rounded-full text-xs font-medium"
                   >
                     {pt.name}
                   </span>
@@ -216,16 +216,16 @@ export default async function SalonDetailPage({ params }: Props) {
               <h3 className="font-bold text-gray-900 text-lg">İletişim Bilgileri</h3>
               {place.address && (
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#730EC3] mt-0.5 flex-shrink-0" />
+                  <MapPin className="w-5 h-5 text-vurgu mt-0.5 flex-shrink-0" />
                   <span className="text-gray-600 text-sm">{place.address}</span>
                 </div>
               )}
               {place.phone && (
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#730EC3] flex-shrink-0" />
+                  <Phone className="w-5 h-5 text-vurgu flex-shrink-0" />
                   <a
                     href={`tel:${place.phone}`}
-                    className="text-gray-600 text-sm hover:text-[#730EC3]"
+                    className="text-gray-600 text-sm hover:text-vurgu"
                   >
                     {place.phone}
                   </a>
@@ -233,12 +233,12 @@ export default async function SalonDetailPage({ params }: Props) {
               )}
               {place.website && (
                 <div className="flex items-center gap-3">
-                  <Globe className="w-5 h-5 text-[#730EC3] flex-shrink-0" />
+                  <Globe className="w-5 h-5 text-vurgu flex-shrink-0" />
                   <a
                     href={place.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-[#730EC3] hover:underline truncate"
+                    className="text-sm text-vurgu hover:underline truncate"
                   >
                     {place.website.replace(/^https?:\/\//, "")}
                   </a>
@@ -255,14 +255,14 @@ export default async function SalonDetailPage({ params }: Props) {
               </a>
             </div>
 
-            <div className="bg-[#F2DFF4]/50 rounded-xl p-6 border border-[#730EC3]/10">
+            <div className="bg-zemin/50 rounded-xl p-6 border border-vurgu/10">
               <h3 className="font-bold text-gray-900 mb-2">İşletme Sahibi misiniz?</h3>
               <p className="text-sm text-gray-600 mb-3">
                 Salon bilgilerinizi güncelleyin ve daha fazla müşteriye ulaşın.
               </p>
               <Link
                 href="/is-ortakligi"
-                className="text-sm text-[#730EC3] font-medium hover:underline"
+                className="text-sm text-vurgu font-medium hover:underline"
               >
                 Detaylı Bilgi &rarr;
               </Link>
@@ -282,7 +282,7 @@ export default async function SalonDetailPage({ params }: Props) {
                   href={`/salon/${rp.slug}`}
                   className="group bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-5 border"
                 >
-                  <h3 className="font-semibold text-gray-900 group-hover:text-[#730EC3] transition-colors">
+                  <h3 className="font-semibold text-gray-900 group-hover:text-vurgu transition-colors">
                     {rp.name}
                   </h3>
                   {rp.address && (

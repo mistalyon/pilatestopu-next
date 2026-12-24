@@ -1,86 +1,24 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 
-const footerLinks = {
-  "Pilates Rehberi": [
-    { name: "İstanbul Pilates", href: "/p-c/istanbul" },
-    { name: "Ankara Pilates", href: "/p-c/ankara" },
-    { name: "İzmir Pilates", href: "/p-c/izmir" },
-    { name: "Antalya Pilates", href: "/p-c/antalya" },
-    { name: "Bursa Pilates", href: "/p-c/bursa" },
-    { name: "Tüm Şehirler", href: "/p-c" },
-  ],
-  "Hakkımızda": [
-    { name: "Hakkımızda", href: "/hakkimizda" },
-    { name: "Blog", href: "/blog" },
-    { name: "İş Ortaklığı", href: "/is-ortakligi" },
-    { name: "İletişim", href: "/iletisim" },
-  ],
-  "Destek": [
-    { name: "Yardım Merkezi", href: "/yardim" },
-    { name: "Kullanım Koşulları", href: "/kullanim-kosullari" },
-    { name: "Gizlilik Politikası", href: "/gizlilik-politikasi" },
-  ],
+const L: Record<string, [string, string][]> = {
+  "Pilates topu": [["Tüm pilates topları", "/pilates-topu"], ["55 cm", "/pilates-topu/55-cm"], ["65 cm", "/pilates-topu/65-cm"], ["75 cm", "/pilates-topu/75-cm"], ["Küçük top", "/pilates-topu/kucuk"], ["Bosu topu", "/pilates-topu/bosu"]],
+  "Pilates ürünleri": [["Reformer pilates aleti", "/urunler/reformer-pilates-aleti"], ["İkinci el reformer", "/urunler/ikinci-el-reformer"], ["Pilates matı", "/urunler/pilates-mati"], ["Pilates bandı", "/urunler/pilates-bandi"], ["Pilates çemberi", "/urunler/pilates-cemberi"], ["Tüm ürünler", "/urunler"]],
+  "Stüdyolar": [["İstanbul", "/p-c/istanbul"], ["Ankara", "/p-c/ankara"], ["İzmir", "/p-c/izmir"], ["Antalya", "/p-c/antalya"], ["Bursa", "/p-c/bursa"], ["Tüm şehirler", "/p-c"]],
+  "PilatesTopu": [["Rehber", "/blog"], ["Hakkımızda", "/hakkimizda"], ["Stüdyonu ekle", "/is-ortakligi"], ["İletişim", "/iletisim"], ["Yardım", "/yardim"], ["Gizlilik politikası", "/gizlilik-politikasi"], ["Kullanım koşulları", "/kullanim-kosullari"]],
 };
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
-            <Link href="/" className="inline-block mb-4">
-              <img
-                src="/images/logo.svg"
-                alt="PilatesTopu"
-                className="h-10 brightness-0 invert"
-              />
-            </Link>
-            <p className="text-sm text-gray-400 mb-4">
-              Türkiye’nin en kapsamlı pilates rehberi. 81 ilde pilates salonları, dersler ve ekipmanlar.
-            </p>
-            <div className="space-y-2 text-sm">
-              <a href="tel:+905446732202" className="flex items-center gap-2 hover:text-white transition-colors">
-                <Phone className="w-4 h-4" /> +90 544 673 22 02
-              </a>
-              <a href="mailto:info@pilatestopu.com" className="flex items-center gap-2 hover:text-white transition-colors">
-                <Mail className="w-4 h-4" /> info@pilatestopu.com
-              </a>
-              <a
-                href="https://wa.me/905446732202"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-green-400 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" /> WhatsApp
-              </a>
-            </div>
-          </div>
-
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h3 className="text-white font-semibold mb-4">{title}</h3>
-              <ul className="space-y-2">
-                {links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-sm hover:text-white transition-colors">
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="border-t border-gray-800 mt-10 pt-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-            <p>&copy; {new Date().getFullYear()} PilatesTopu. Tüm hakları saklıdır.</p>
-            <div className="flex items-center gap-1 text-xs">
-              <MapPin className="w-3 h-3" /> Türkiye
-            </div>
-          </div>
-        </div>
+    <footer className="mt-16 border-t border-cizgi bg-white">
+      <div className="kap grid grid-cols-2 gap-8 py-12 md:grid-cols-4">
+        {Object.entries(L).map(([b, ls]) => (
+          <div key={b}><h2 className="font-semibold">{b}</h2>
+            <ul className="mt-3 space-y-2">{ls.map(([a, h]) => <li key={h}><Link href={h} className="text-gri hover:text-vurgu">{a}</Link></li>)}</ul></div>
+        ))}
+      </div>
+      <div className="kap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-cizgi pb-24 pt-6 text-sm text-gri">
+        <p>© {new Date().getFullYear()} PilatesTopu</p>
+        <p><a href="tel:+905446732202" className="hover:text-vurgu">+90 544 673 22 02</a> <a href="mailto:info@pilatestopu.com" className="ml-4 hover:text-vurgu">info@pilatestopu.com</a></p>
       </div>
     </footer>
   );

@@ -1,53 +1,27 @@
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { @apply bg-zemin font-sans text-murekkep antialiased; }
+*:focus-visible { outline: 2px solid #D6246E; outline-offset: 2px; }
+::selection { background: #D6246E; color: #fff; }
+.prose img { border-radius: 0.75rem; }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  .kap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .kart { @apply rounded-2xl border border-cizgi bg-white; }
+  .baslik { @apply font-display font-bold leading-[1.08] tracking-tight; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center rounded-xl bg-vurgu px-6 font-semibold text-white hover:bg-vurgu-koyu disabled:opacity-60; }
+  .btn-acik { @apply inline-flex min-h-[48px] items-center justify-center rounded-xl border border-cizgi bg-white px-6 font-semibold hover:border-murekkep; }
+  .alan { @apply block text-sm font-semibold; }
+  .alan input { @apply mt-1.5 h-12 w-full rounded-xl border border-cizgi bg-white px-4 text-base font-normal placeholder:text-gri focus:border-murekkep focus:outline-none; }
+  .tablo { @apply w-full text-left; }
+  .tablo th { @apply border-b border-cizgi px-4 py-3 text-sm font-semibold text-gri sm:px-5; }
+  .tablo td { @apply border-b border-cizgi px-4 py-3 sm:px-5; }
+  .tablo tr:last-child td { @apply border-b-0; }
 }
-
-/* Focus visible styles for accessibility */
-*:focus-visible {
-  outline: 2px solid #730EC3;
-  outline-offset: 2px;
-}
-
-/* Smooth transitions */
-a, button {
-  transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
-}
-
-/* Selection color */
-::selection {
-  background-color: #730EC3;
-  color: white;
-}
-
-/* Prose image optimization */
-.prose img {
-  border-radius: 0.75rem;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c4c4c4;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #730EC3;
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }

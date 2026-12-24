@@ -1,0 +1,25 @@
+import type { Art as Tur } from "@/lib/urunler";
+
+const G = "#C9D1DE", K = "#8B96AB", A = "#D6246E", L = "#E6EAF1";
+
+/** Ürün çizimleri: nötr gri, tek küçük pembe vurgu. */
+export default function Art({ tur, cap, className = "" }: { tur: Tur; cap?: number; className?: string }) {
+  const c: Record<Tur, JSX.Element> = {
+    ball: <><g transform={`translate(60 90) scale(${((cap ?? 75) / 85).toFixed(3)}) translate(-60 -90)`}><circle cx="60" cy="48" r="42" fill={G} /><circle cx="44" cy="26" r="7" fill="#fff" opacity=".8" /></g>{cap && <text x="60" y={90 - (42 * cap) / 85 + 7} textAnchor="middle" fontSize="17" fontWeight="700" fill="#0A0F1C">{cap}</text>}<path d="M14 91h92" stroke={A} strokeWidth="2" strokeLinecap="round" /></>,
+    mini: <><circle cx="52" cy="66" r="20" fill={G} /><circle cx="45" cy="57" r="4" fill="#fff" opacity=".8" /><path d="M66 52l14-14" stroke={K} strokeWidth="3" strokeLinecap="round" /><circle cx="66" cy="52" r="3" fill={A} /></>,
+    peanut: <><path d="M14 58a24 24 0 0 1 38-19q8 5 16 0a24 24 0 1 1 0 38q-8-5-16 0a24 24 0 0 1-38-19z" fill={G} /><circle cx="30" cy="48" r="5" fill="#fff" opacity=".8" /><circle cx="94" cy="72" r="3" fill={A} /></>,
+    spiky: <>{Array.from({ length: 24 }).map((_, i) => { const a = (i * Math.PI) / 12; return <circle key={i} cx={(60 + 32 * Math.cos(a)).toFixed(1)} cy={(53 + 32 * Math.sin(a)).toFixed(1)} r="4" fill={i === 3 ? A : K} />; })}<circle cx="60" cy="53" r="31" fill={G} />{[[48, 42], [60, 36], [72, 42], [44, 56], [60, 53], [76, 56], [50, 69], [70, 69]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3" fill={K} />)}</>,
+    bosu: <><path d="M22 70a38 36 0 0 1 76 0z" fill={G} /><rect x="16" y="70" width="88" height="9" rx="4.5" fill={K} /><path d="M40 47a26 24 0 0 1 12-9" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" /><circle cx="98" cy="74" r="3" fill={A} /></>,
+    pump: <><rect x="50" y="34" width="20" height="50" rx="5" fill={G} /><rect x="57" y="16" width="6" height="20" fill={K} /><rect x="42" y="12" width="36" height="7" rx="3.5" fill={K} /><path d="M70 74q20 2 20-14" stroke={K} strokeWidth="3" fill="none" /><path d="M85 60h10l-2-9h-6z" fill={A} /></>,
+    mat: <><path d="M22 74h70a10 10 0 0 0 0-20H38z" fill={G} /><path d="M22 74h70" stroke={K} strokeWidth="4" strokeLinecap="round" /><circle cx="92" cy="64" r="10" fill={L} stroke={K} strokeWidth="3" /><circle cx="92" cy="64" r="3" fill={A} /></>,
+    band: <><path d="M16 66c14-34 28 22 44-6s30 18 44-14" stroke={G} strokeWidth="15" fill="none" strokeLinecap="round" /><path d="M16 66c14-34 28 22 44-6s30 18 44-14" stroke="#fff" strokeWidth="2" fill="none" opacity=".7" /><circle cx="104" cy="46" r="3" fill={A} /></>,
+    ring: <><circle cx="60" cy="52" r="32" stroke={G} strokeWidth="8" fill="none" /><rect x="20" y="38" width="14" height="28" rx="7" fill={K} /><rect x="86" y="38" width="14" height="28" rx="7" fill={K} /><circle cx="93" cy="52" r="3" fill={A} /></>,
+    roller: <><rect x="16" y="40" width="80" height="28" rx="14" fill={G} /><ellipse cx="94" cy="54" rx="9" ry="14" fill={L} stroke={K} strokeWidth="3" /><path d="M32 46v16M46 46v16M60 46v16M74 46v16" stroke="#fff" strokeWidth="3" strokeLinecap="round" /><circle cx="94" cy="54" r="3" fill={A} /></>,
+    reformer: <><path d="M12 66h96" stroke={K} strokeWidth="6" strokeLinecap="round" /><path d="M20 68v14M100 68v14" stroke={K} strokeWidth="6" strokeLinecap="round" /><rect x="46" y="52" width="38" height="8" rx="3" fill={G} /><rect x="80" y="46" width="6" height="14" rx="3" fill={G} /><path d="M26 64V44h-8" stroke={K} strokeWidth="4" fill="none" strokeLinecap="round" /><path d="M46 60l-4 3-3-3-3 3-3-3-3 3" stroke={A} strokeWidth="2" fill="none" /><path d="M104 64V38" stroke={K} strokeWidth="4" strokeLinecap="round" /></>,
+    cadillac: <><path d="M20 84V20h80v64M20 20l12-8h80l-12 8M112 12v60" stroke={K} strokeWidth="4" fill="none" strokeLinejoin="round" /><rect x="20" y="62" width="80" height="9" rx="3" fill={G} /><path d="M44 20v8l4 3-8 4 8 4-4 3v5M36 47h16" stroke={A} strokeWidth="2.5" fill="none" /></>,
+    chair: <><rect x="34" y="34" width="48" height="8" rx="3" fill={K} /><path d="M38 42h40v42H38z" fill={G} /><path d="M78 84V16" stroke={K} strokeWidth="5" strokeLinecap="round" /><path d="M46 72H18" stroke={K} strokeWidth="5" strokeLinecap="round" /><path d="M22 72l3-5 4 5 4-5 3 5" stroke={A} strokeWidth="2" fill="none" /></>,
+    set: <><path d="M12 82h92" stroke={K} strokeWidth="6" strokeLinecap="round" /><circle cx="42" cy="52" r="26" fill={G} /><circle cx="33" cy="41" r="4" fill="#fff" opacity=".8" /><circle cx="84" cy="62" r="15" stroke={K} strokeWidth="5" fill="none" /><circle cx="84" cy="62" r="4" fill={A} /></>,
+    sock: <><path d="M46 14h24v36l22 14a11 11 0 0 1-6 20H62a18 18 0 0 1-16-18z" fill={G} /><path d="M46 24h24" stroke={K} strokeWidth="5" />{[[62, 78], [71, 78], [80, 78], [89, 77]].map(([x, y], i) => <circle key={x} cx={x} cy={y} r="2.6" fill={i === 3 ? A : K} />)}</>,
+  };
+  return <svg viewBox="0 0 120 96" className={className} aria-hidden="true">{c[tur]}</svg>;
+}

@@ -74,12 +74,12 @@ return (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <main className="min-h-screen">
-      <section className="bg-gradient-to-r from-[#730EC3] to-[#E91E90] py-16 text-white text-center">
+      <section className="bg-white border-b border-cizgi py-16 text-murekkep text-center">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             Türkiye Pilates Salonları
           </h1>
-          <p className="text-lg text-white/90">
+          <p className="text-lg text-gri">
             81 ilde pilates salonlarını keşfedin
           </p>
         </div>
@@ -92,14 +92,11 @@ return (
               <Link
                 key={city.id}
                 href={"/p-c/" + city.slug}
-                className="bg-white rounded-xl border border-gray-100 p-4 text-center hover:shadow-lg hover:border-[#730EC3]/20 transition-all group"
+                className="bg-white rounded-xl border border-gray-100 p-4 text-center hover:shadow-lg hover:border-vurgu/20 transition-all group"
               >
-                <MapPin className="w-5 h-5 text-[#730EC3] mx-auto mb-2" />
-                <span className="font-semibold text-gray-900 group-hover:text-[#730EC3] transition-colors">
+                <MapPin className="w-5 h-5 text-vurgu mx-auto mb-2" />
+                <span className="font-semibold text-gray-900 group-hover:text-vurgu transition-colors">
                   {city.name}
-                </span>
-                <span className="block text-xs text-gray-500 mt-1">
-                  {city.studio_count}+ salon
                 </span>
               </Link>
             );
@@ -125,9 +122,6 @@ return (
                       className="bg-gray-50 rounded-lg p-3 text-center hover:bg-purple-50 hover:shadow-sm transition-all"
                     >
                       <span className="font-medium text-gray-900">{city.name}</span>
-                      <span className="block text-xs text-gray-500 mt-1">
-                        {city.studio_count}+ salon
-                      </span>
                     </Link>
                   );
                 })}

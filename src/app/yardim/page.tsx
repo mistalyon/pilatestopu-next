@@ -76,11 +76,11 @@ export default function YardimPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      <section className="bg-gradient-to-r from-[#730EC3] to-[#E91E90] py-16 text-white text-center">
+      <section className="bg-white border-b border-cizgi py-16 text-murekkep text-center">
         <div className="container mx-auto px-4">
           <HelpCircle className="w-12 h-12 mx-auto mb-4 opacity-80" />
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Yardım Merkezi</h1>
-          <p className="text-lg text-white/90">
+          <p className="text-lg text-gri">
             Sık sorulan sorular ve destek
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function YardimPage() {
             </a>
             <a
               href="mailto:info@pilatestopu.com"
-              className="inline-flex items-center justify-center gap-2 bg-[#730EC3] hover:bg-[#5a0b9c] text-white px-6 py-3 rounded-full font-semibold transition"
+              className="inline-flex items-center justify-center gap-2 bg-vurgu hover:bg-vurgu-koyu text-white px-6 py-3 rounded-full font-semibold transition"
             >
               <Mail className="w-5 h-5" /> E-posta Gönder
             </a>

@@ -80,14 +80,13 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
     if (!cityData) return { title: "Bulunamadı | PilatesTopu" };
 
   const region = cityRegionMap[city] || "";
-    const count = cityData.studio_count || 0;
 
   const title = cityData.meta_title
       || cityData.name + " Pilates Salonları ve Reformer Pilates Stüdyoları (2026)";
 
   const description = cityData.meta_description
       || cityData.name + " pilates salonları, reformer pilates, mat pilates ve klinik pilates stüdyoları. "
-      + cityData.name + " ilindeki " + count + "+ pilates merkezini karşılaştırın, fiyatları inceleyin ve size en yakın stüdyoyu bulun.";
+      + cityData.name + " ilinde ders arıyorsan stüdyoları incele veya talebini bırak.";
 
   const keywords = [
         cityData.name + " pilates",
@@ -107,7 +106,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
         keywords,
         alternates: { canonical: SITE_URL + "/p-c/" + city },
         openGraph: {
-                title: cityData.name + " Pilates Salonları | " + count + "+ Stüdyo | PilatesTopu",
+                title: cityData.name + " Pilates Salonları | PilatesTopu",
                 description,
                 url: SITE_URL + "/p-c/" + city,
                 type: "website",
@@ -195,7 +194,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       "@type": "SportsActivityLocation",
       "@id": SITE_URL + "/p-c/" + city + "#aggregate",
       name: cityData.name + " Pilates Salonları",
-      description: cityData.name + " ilindeki " + (cityData.studio_count || 0) + "+ pilates salonu ve reformer pilates stüdyosu.",
+      description: cityData.name + " ilindeki pilates salonları ve reformer pilates stüdyoları.",
       url: SITE_URL + "/p-c/" + city,
       address: {
         "@type": "PostalAddress",
@@ -232,7 +231,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           name: cityData.name + " en iyi pilates salonu hangisi?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: cityData.name + " ilinde " + (cityData.studio_count || 0) + "+ pilates salonu bulunmaktadır. En iyi salonu seçerken eğitmen deneyimi, salon donanımı, konum ve fiyat gibi kriterleri değerlendirmenizi öneririz. PilatesTopu üzerinden tüm salonları karşılaştırabilirsiniz.",
+            text: "En iyi salonu seçerken eğitmen deneyimi, salon donanımı, konum ve fiyat gibi kriterleri değerlendirmenizi öneririz. PilatesTopu üzerinden tüm salonları karşılaştırabilirsiniz.",
           },
         },
         {
@@ -255,29 +254,29 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                       />
         
           {/* Hero */}
-              <section className="bg-gradient-to-br from-purple-700 via-purple-600 to-pink-500 text-white py-16">
+              <section className="bg-white border-b border-cizgi text-murekkep py-16">
                       <div className="max-w-7xl mx-auto px-4">
-                                <nav className="text-sm text-purple-200 mb-4 flex items-center gap-2 flex-wrap">
-                                            <Link href="/" className="hover:text-white">Anasayfa</Link>
+                                <nav className="text-sm text-gri mb-4 flex items-center gap-2 flex-wrap">
+                                            <Link href="/" className="hover:text-murekkep">Anasayfa</Link>
                                             <span className="mx-2">/</span>
-                                            <Link href="/p-c" className="hover:text-white">Salonlar</Link>
+                                            <Link href="/p-c" className="hover:text-murekkep">Salonlar</Link>
                                             <span className="mx-2">/</span>
-                                            <span className="text-white">{cityData.name}</span>
+                                            <span className="text-murekkep">{cityData.name}</span>
                                 </nav>
                       
-                                <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+                                <h1 className="text-4xl md:text-5xl font-bold text-murekkep mb-4">
                                   {cityData.name} Pilates Salonları
                                 </h1>
-                                <p className="text-xl text-purple-100 max-w-2xl">
+                                <p className="text-xl text-gri max-w-2xl">
                                   {cityData.description || cityData.name + " pilates salonları, reformer pilates stüdyoları ve fiyatları"}
                                 </p>
                       
                                 <div className="mt-6 flex items-center gap-4 flex-wrap">
-                                            <span className="bg-white/20 text-white px-4 py-2 rounded-full text-sm">
-                                              {cityData.studio_count}+ Stüdyo
+                                            <span className="bg-zemin text-murekkep px-4 py-2 rounded-full text-sm">
+                                              {places.length > 0 ? places.length + " kayıtlı stüdyo" : "Stüdyo kaydı açık"}
                                             </span>
                                   {neighborhoods.length > 0 && (
-                        <span className="bg-white/20 text-white px-4 py-2 rounded-full text-sm">
+                        <span className="bg-zemin text-murekkep px-4 py-2 rounded-full text-sm">
                           {neighborhoods.length} İlçe/Semt
                         </span>
                                             )}
@@ -364,7 +363,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                             <h2 className="text-2xl font-bold text-gray-900 mb-6">{cityData.name} Pilates Rehberi</h2>
                             <div className="prose prose-purple max-w-none text-gray-700 space-y-4">
                                 <p>
-                                    {cityData.name}, {region ? region + " Bölgesi'nin önemli şehirlerinden biri olarak" : "Türkiye'nin gelişen illerinden biri olarak"} pilates alanında giderek büyüyen bir stüdyo ağına sahiptir. Şehirde {cityData.studio_count}+ pilates salonu ile reformer pilates, mat pilates, klinik pilates ve aletli pilates gibi farklı branşlarda profesyonel eğitim imkânı sunulmaktadır.
+                                    {cityData.name}, {region ? region + " Bölgesi'nin önemli şehirlerinden biri olarak" : "Türkiye'nin gelişen illerinden biri olarak"} pilates alanında giderek büyüyen bir stüdyo ağına sahiptir. Şehirde reformer pilates, mat pilates, klinik pilates ve aletli pilates gibi farklı branşlarda profesyonel eğitim imkânı sunulmaktadır.
                                 </p>
                                 <p>
                                     {cityData.name} pilates salonları, sertifikalı eğitmenler eşliğinde birebir özel dersler ve grup seansları düzenlemektedir. İster duruş bozukluğunu düzeltmek, ister core kaslarını güçlendirmek, ister doğum sonrası toparlanma ya da rehabilitasyon amaçlı olsun, {cityData.name} ilindeki stüdyolar her seviyeye uygun programlar sunmaktadır.
@@ -389,7 +388,6 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                                           <Link key={c.slug} href={"/p-c/" + c.slug}
                                                               className="bg-white p-4 rounded-lg text-center hover:shadow-md transition-all">
                                                             <span className="font-medium text-gray-900">{c.name}</span>
-                                                            <span className="block text-sm text-gray-500">{c.studio_count}+ salon</span>
                                           </Link>
                                         );
         })}

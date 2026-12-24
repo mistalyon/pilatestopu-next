@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Target, Users, MapPin, Heart } from "lucide-react";
 
 const SITE_URL = "https://pilatestopu.com";
 
@@ -18,13 +17,6 @@ export const metadata: Metadata = {
     siteName: "PilatesTopu",
   },
 };
-
-const stats = [
-  { icon: MapPin, value: "81", label: "İl" },
-  { icon: Users, value: "500+", label: "Salon" },
-  { icon: Target, value: "9", label: "Pilates Türü" },
-  { icon: Heart, value: "7/24", label: "Destek" },
-];
 
 export default function HakkimizdaPage() {
   const aboutLd = {
@@ -49,26 +41,15 @@ export default function HakkimizdaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutLd) }}
       />
-      <section className="bg-gradient-to-r from-[#730EC3] to-[#E91E90] py-16 text-white text-center">
+      <section className="bg-white border-b border-cizgi py-16 text-murekkep text-center">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Hakkımızda</h1>
-          <p className="text-lg text-white/90">
+          <p className="text-lg text-gri">
             Türkiye&apos;nin en kapsamlı pilates platformu
           </p>
         </div>
       </section>
       <section className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-          {stats.map(function (s) {
-            return (
-              <div key={s.label} className="text-center p-6 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                <s.icon className="w-8 h-8 text-[#730EC3] mx-auto mb-3" />
-                <p className="text-3xl font-bold text-gray-900">{s.value}</p>
-                <p className="text-gray-500 text-sm">{s.label}</p>
-              </div>
-            );
-          })}
-        </div>
         <div className="max-w-3xl mx-auto space-y-6 text-gray-600 leading-relaxed">
           <h2 className="text-2xl font-bold text-gray-900">Biz Kimiz?</h2>
           <p>
@@ -81,10 +62,10 @@ export default function HakkimizdaPage() {
             doğru ve güncel bilgiye ulaşmanızı sağlıyoruz.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-6">
-            <Link href="/iletisim" className="bg-[#730EC3] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#5c0b9c] transition text-center">
+            <Link href="/iletisim" className="bg-vurgu text-white px-8 py-3 rounded-full font-semibold hover:bg-vurgu-koyu transition text-center">
               İletişime Geçin
             </Link>
-            <Link href="/is-ortakligi" className="border-2 border-[#730EC3] text-[#730EC3] px-8 py-3 rounded-full font-semibold hover:bg-[#730EC3] hover:text-white transition text-center">
+            <Link href="/is-ortakligi" className="border-2 border-vurgu text-vurgu px-8 py-3 rounded-full font-semibold hover:bg-vurgu hover:text-white transition text-center">
               İş Ortaklığı Başvurusu
             </Link>
           </div>

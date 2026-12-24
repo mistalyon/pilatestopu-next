@@ -5,12 +5,12 @@ const SITE_URL = "https://pilatestopu.com";
 export const metadata: Metadata = {
   title: "İş Ortaklığı – Pilates Salönunuzu Listeleyin",
   description:
-    "Pilates stüdyonuzu PilatesTopu platformuna ekleyin. Türkiye'nin en büyük pilates rehberinde yerinizi alın, binlerce potansiyel müşteriye ulaşın.",
+    "Pilates stüdyonuzu PilatesTopu platformuna ekleyin. Şehir ve ilçe listelerinde kendi sayfanızla yer alın.",
   alternates: { canonical: SITE_URL + "/is-ortakligi" },
   openGraph: {
     title: "İş Ortaklığı – PilatesTopu",
     description:
-      "Pilates stüdyonuzu platformumuza ekleyerek binlerce potansiyel müşteriye ulaşın.",
+      "Pilates stüdyonuzu platformumuza ekleyerek şehrinizde pilates arayanlara görünün.",
     url: SITE_URL + "/is-ortakligi",
     type: "website",
     siteName: "PilatesTopu",

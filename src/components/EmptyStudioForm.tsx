@@ -38,14 +38,14 @@ export default function EmptyStudioForm({ locationName }: EmptyStudioFormProps) 
   return (
     <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-600 to-pink-500 px-6 py-8 text-center text-white">
-        <div className="inline-flex items-center justify-center w-14 h-14 bg-white/20 rounded-full mb-4">
+      <div className="border-b border-cizgi px-6 py-8 text-center">
+        <div className="inline-flex items-center justify-center w-14 h-14 bg-zemin rounded-full mb-4">
           <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
         <h3 className="text-xl font-bold mb-2">{locationName} için Salon Arıyorsunuz?</h3>
-        <p className="text-white/80 text-sm max-w-md mx-auto">
+        <p className="text-gri text-sm max-w-md mx-auto">
           Bu bölgede henüz kayıtlı salon bulunmuyor. Formu doldurun, size en yakın salonu önerelim!
         </p>
       </div>
