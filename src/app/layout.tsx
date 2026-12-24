@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import Script from 'next/script';
 import './globals.css';
 import Header from '@/components/layout/Header';
@@ -49,6 +50,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Stil güvencesi: bir eklenti sayfayı bozup React'e baştan kurdurursa stil dosyası <head>'den düşebiliyor.
+// Bu küçük betik dosyanın hep yerinde olmasını sağlar.
+const STIL_GUVENCESI = `(function(){var h=[],d=document;function b(){d.querySelectorAll('link[rel="stylesheet"][href^="/_next/"]').forEach(function(l){var u=l.getAttribute('href');if(h.indexOf(u)<0)h.push(u)})}function k(){b();if(!d.head)return;h.forEach(function(u){if(!d.querySelector('link[rel="stylesheet"][href="'+u+'"]')){var l=d.createElement('link');l.rel='stylesheet';l.href=u;d.head.appendChild(l)}})}b();new MutationObserver(k).observe(d,{childList:true,subtree:true})})()`;
+
 export default function RootLayout({
   children,
 }: {
@@ -78,7 +83,8 @@ export default function RootLayout({
         )}
       </head>
       <body className="antialiased">
-        <Header />
+        <script dangerouslySetInnerHTML={{ __html: STIL_GUVENCESI }} />
+        <Suspense><Header /></Suspense>
         <main className="min-h-screen">{children}</main>
         <Footer />
           <WhatsAppButton />

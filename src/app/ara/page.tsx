@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
@@ -28,7 +29,7 @@ export default async function Page({ searchParams }: { searchParams: { q?: strin
   const bos = !urunler.length && !s.data?.length && !y.data?.length;
   return (
     <div className="kap space-y-10 py-8 sm:py-12">
-      <div><h1 className="baslik text-4xl">{q ? `"${q}" için sonuçlar` : "Arama"}</h1><Ara className="mt-5 max-w-xl" /></div>
+      <div><h1 className="baslik text-4xl">{q ? `"${q}" için sonuçlar` : "Arama"}</h1><Suspense><Ara className="mt-5 max-w-xl" /></Suspense></div>
       {bos && q && <p className="text-lg text-gri">Sonuç bulamadık. <Link href="/urunler" className="underline">Tüm ürünlere</Link> veya <Link href="/p-c" className="underline">şehirlere</Link> bakabilirsin.</p>}
       {!!s.data?.length && <section><h2 className="baslik mb-3 text-2xl">Şehirler</h2><div className="flex flex-wrap gap-2">{s.data.map((c) => <Link key={c.slug} href={`/p-c/${c.slug}`} className="btn-acik">{c.name} pilates stüdyoları</Link>)}</div></section>}
       {!!urunler.length && <section><h2 className="baslik mb-3 text-2xl">Ürünler</h2><Kartlar urunler={urunler} /></section>}

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Kartlar, Sss, jsonld } from "@/components/urun/UrunSayfasi";
@@ -31,7 +32,7 @@ export default function Page() {
       <section><div className="mb-4 flex items-baseline justify-between"><h2 className="baslik text-3xl">Pilates topu</h2><Link href="/pilates-topu" className="font-semibold underline decoration-vurgu underline-offset-4">Tüm toplar</Link></div><Kartlar urunler={top} /></section>
       <section><h2 className="baslik mb-4 text-3xl">Ev için pilates malzemeleri</h2><Kartlar urunler={ev} /></section>
       <section><h2 className="baslik mb-4 text-3xl">Reformer ve büyük aletler</h2><Kartlar urunler={buyuk} /></section>
-      <div className="grid gap-12 lg:grid-cols-[1fr_400px]"><Sss sss={sss} /><TalepFormu urun="Pilates ürünleri" /></div>
+      <div className="grid gap-12 lg:grid-cols-[1fr_400px]"><Sss sss={sss} /><Suspense><TalepFormu urun="Pilates ürünleri" /></Suspense></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonld(ld)} />
     </div>
   );

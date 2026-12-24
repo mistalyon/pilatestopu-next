@@ -10,6 +10,8 @@ body { @apply bg-zemin font-sans text-murekkep antialiased; }
 *:focus-visible { outline: 2px solid #D6246E; outline-offset: 2px; }
 ::selection { background: #D6246E; color: #fff; }
 .prose img { border-radius: 0.75rem; }
+.prose table { display: block; overflow-x: auto; max-width: 100%; }
+.prose { overflow-wrap: anywhere; }
 
 @layer components {
   .kap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
@@ -27,12 +28,12 @@ export default async function Home() {
         <div>
           <h1 className="baslik text-[2.6rem] sm:text-6xl">Pilates topunu, aletini ve stüdyonu bul</h1>
           <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-gri">Boyuna uygun topu seç, ürün fiyatlarını karşılaştır, reformerini sat veya şehrinde ders ara.</p>
-          <Ara className="mt-7 max-w-xl" />
+          <Suspense><Ara className="mt-7 max-w-xl" /></Suspense>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
             {[["65 cm pilates topu", "/pilates-topu/65-cm"], ["Reformer fiyatları", "/urunler/reformer-pilates-aleti"], ["İkinci el reformer", "/urunler/ikinci-el-reformer"]].map(([a, h]) => <Link key={h} href={h} className="underline decoration-vurgu decoration-2 underline-offset-4 hover:text-vurgu">{a}</Link>)}
           </div>
         </div>
-        <BoyBul />
+        <Suspense><BoyBul /></Suspense>
       </section>
 
       <section><Baslik b="Pilates topu" h="/pilates-topu" l="Tüm toplar" /><Kartlar urunler={top} /></section>

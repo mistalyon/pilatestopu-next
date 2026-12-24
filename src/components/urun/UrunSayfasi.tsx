@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Art from "./Art";
 import BoyBul from "./BoyBul";
@@ -113,8 +114,8 @@ export default function UrunSayfasi({ u }: { u: Urun }) {
           <Sss sss={u.sss} />
         </div>
         <aside className="space-y-6">
-          <TalepFormu urun={u.ad} ilk={u.slug === "ikinci-el-reformer" ? 1 : 0} />
-          {u.cap && u.cap >= 55 && <BoyBul />}
+          <Suspense><TalepFormu urun={u.ad} ilk={u.slug === "ikinci-el-reformer" ? 1 : 0} /></Suspense>
+          {u.cap && u.cap >= 55 && <Suspense><BoyBul /></Suspense>}
           {u.yazi && (
             <div className="kart p-6">
               <h2 className="baslik text-xl">Rehberde oku</h2>

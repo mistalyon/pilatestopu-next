@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -350,7 +351,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                     })}
                     </div>
                   ) : (
-                    <EmptyStudioForm locationName={cityData.name} />
+                    <Suspense><EmptyStudioForm locationName={cityData.name} /></Suspense>
                       )}
               </section>
         

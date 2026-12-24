@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BoyTablosu, Kartlar, Sss, jsonld } from "@/components/urun/UrunSayfasi";
@@ -35,7 +36,7 @@ export default function Page() {
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed">Pilates topu boya göre seçilir: 165 cm ve altı için 55 cm, 166-179 cm için 65 cm, 180-190 cm için 75 cm, daha uzunlar için 85 cm. Üzerine oturduğunda dizlerin yaklaşık 90 derece bükülmeli ve ayakların yere tam basmalı.</p>
           <div className="mt-6"><BoyTablosu /></div>
         </div>
-        <BoyBul baslik="Boyunu seç, topunu bul" />
+        <Suspense><BoyBul baslik="Boyunu seç, topunu bul" /></Suspense>
       </div>
       <section><h2 className="baslik mb-4 text-3xl">Pilates topu çeşitleri</h2><Kartlar urunler={toplar} /></section>
       <section>
@@ -47,7 +48,7 @@ export default function Page() {
         </table></div>
         <p className="mt-3 text-sm text-gri">2026 içinde gördüğümüz örnek fiyatlardır, değişebilir. Bu ürünleri biz satmıyoruz.</p>
       </section>
-      <div className="grid gap-12 lg:grid-cols-[1fr_400px]"><Sss sss={sss} /><TalepFormu urun="Pilates topu" /></div>
+      <div className="grid gap-12 lg:grid-cols-[1fr_400px]"><Sss sss={sss} /><Suspense><TalepFormu urun="Pilates topu" /></Suspense></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonld(ld)} />
     </div>
   );

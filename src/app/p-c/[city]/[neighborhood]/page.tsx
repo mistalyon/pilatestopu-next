@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -348,7 +349,7 @@ export default async function NeighborhoodPage({ params }: Props) {
               ))}
             </div>
           ) : (
-            <EmptyStudioForm locationName={neighborhood.name} />
+            <Suspense><EmptyStudioForm locationName={neighborhood.name} /></Suspense>
           )}
         </div>
       </section>
