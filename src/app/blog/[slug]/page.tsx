@@ -9,14 +9,14 @@ import SohbetDugmesi from "@/components/sohbet/SohbetDugmesi";
 import { jsonld } from "@/components/urun/UrunSayfasi";
 import { meta } from "@/lib/meta";
 import { SITE, yaziUrunu, yol } from "@/lib/urunler";
-import { KALKAN, KONULAR, duzMetin, konuBul, sayfaBasligi, tumYazilar, yaziHazirla } from "@/lib/yazi";
+import { KALKAN, KONULAR, baslikMetni, konuBul, sayfaBasligi, tumYazilar, yaziHazirla } from "@/lib/yazi";
 
 export const revalidate = 3600;
 export const generateStaticParams = () => [];
 type P = { params: { slug: string } };
 async function getir(slug: string) {
   const { data } = await supabase.from("blog_posts").select("*").eq("slug", slug).single();
-  return data ? { ...data, title: duzMetin(data.title), ozet: duzMetin(data.meta_description || data.excerpt || "") } : null;
+  return data ? { ...data, title: baslikMetni(slug, data.title), ozet: baslikMetni(slug, data.meta_description || data.excerpt || "") } : null;
 }
 const id = (s: string) => s.toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

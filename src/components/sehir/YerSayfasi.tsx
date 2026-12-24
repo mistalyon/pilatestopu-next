@@ -70,7 +70,7 @@ export default function YerSayfasi({ ad, il, yol, aciklama, salonlar, ilSalonlar
         <div><h2 className="baslik text-3xl">İlk ders nasıl geçer?</h2><ol className="mt-4 space-y-4">{ILK.map(([b, m], i) => <li key={b} className="flex gap-4"><span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full bg-murekkep text-sm font-bold text-white" aria-hidden="true">{i + 1}</span><span><strong className="block">{b}</strong><span className="leading-relaxed text-gri">{m}</span></span></li>)}</ol></div>
       </section>
 
-      {icerik && <section className="kart p-6 sm:p-10"><div className="prose prose-lg max-w-[75ch] prose-headings:font-display prose-headings:text-murekkep prose-a:text-vurgu" dangerouslySetInnerHTML={{ __html: icerik }} /></section>}
+      {icerik && <section className="kart p-6 sm:p-10"><div className="prose prose-lg max-w-[75ch] prose-headings:font-display prose-headings:text-murekkep prose-a:text-vurgu" dangerouslySetInnerHTML={{ __html: icerik }} /><p className="mt-8 border-t border-cizgi pt-5 text-sm text-gri">Rehberde geçen ders tutarları genel bilgidir, belirli bir stüdyonun fiyatı değildir. Güncel ücreti stüdyodan öğren.</p></section>}
 
       {yazilar.length > 0 && <section><h2 className="baslik mb-5 text-3xl">{ad} hakkında yazılar</h2><ul className="kart divide-y divide-cizgi">{yazilar.map((y) => <li key={y.slug}><Link href={`/blog/${y.slug}`} className="block px-6 py-4 text-lg font-semibold hover:text-vurgu">{y.title}</Link></li>)}</ul></section>}
 
