@@ -14,7 +14,7 @@ type Mesaj = { ben?: boolean; m: string; kart?: Kart[]; cip?: Cip[] };
 type Durum = { mesaj: Mesaj[]; akis: AkisAdi | null; adim: number; c: Record<string, string>; bilgi: Record<string, string> };
 const ANAHTAR = "sohbet-v1";
 const BAS: Cip[] = [{ ad: "Hangi top bana uygun?", soru: "Hangi top" }, { ad: "Ürün alacağım", akis: "al" }, { ad: "Aletimi satacağım", akis: "sat" }, { ad: "Ders arıyorum", akis: "ders" }, { ad: "Stüdyom var", akis: "studyo" }, { ad: "Canlı temsilci", canli: true }];
-const ILK: Durum = { mesaj: [{ m: "Merhaba, ben PilatesTopu'nun dijital asistanıyım. Top seçimi, alet alım satımı, ders ve stüdyo kaydında yardımcı olurum. Ne yapmak istersin?", cip: BAS }], akis: null, adim: 0, c: {}, bilgi: {} };
+const ILK: Durum = { mesaj: [{ m: "Merhaba, PilatesTopu ekibinden yazıyorum. Top seçimi, alet alım satımı, ders ve stüdyo kaydında yardımcı oluruz. Ne yapmak istersin?", cip: BAS }], akis: null, adim: 0, c: {}, bilgi: {} };
 const metin = (a: Adim, c: Record<string, string>) => (typeof a.soru === "function" ? a.soru(c) : a.soru);
 
 function canliAc(): Promise<void> {
@@ -125,7 +125,7 @@ export default function Pencere({ acik, istek, kapat, sayfa }: { acik: boolean; 
       className={`${acik ? "flex" : "hidden"} fixed inset-0 z-[60] h-[100dvh] flex-col bg-zemin sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[400px] sm:overflow-hidden sm:rounded-2xl sm:border sm:border-cizgi sm:shadow-2xl`}>
       <div className="flex items-center gap-3 border-b border-cizgi bg-white px-4 py-3">
         <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#D6246E" /><circle cx="32" cy="32" r="18.5" fill="none" stroke="#fff" strokeWidth="5" /><circle cx="24.5" cy="25.5" r="7" fill="#fff" /></svg>
-        <div className="min-w-0 flex-1"><p className="font-bold leading-tight">PilatesTopu asistanı</p><p className="text-sm text-gri">Dijital asistan, istersen ekibe bağlar</p></div>
+        <div className="min-w-0 flex-1"><p className="font-bold leading-tight">PilatesTopu · Canlı destek</p><p className="text-sm text-gri">7/24 çevrimiçi · ekibimiz kısa sürede döner</p></div>
         <button onClick={() => { setD(ILK); setUyari(""); }} className="rounded-lg px-2 py-2 text-sm font-semibold text-gri hover:text-murekkep">Baştan</button>
         <button onClick={kapat} aria-label="Sohbeti kapat" className="grid h-10 w-10 place-items-center rounded-full text-2xl leading-none hover:bg-zemin">×</button>
       </div>
